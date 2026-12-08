@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Web design concepts | Sisir Kausthubh</title>
+<meta name="description" content="Three small-business landing pages designed and built as concepts: a physiotherapy clinic, a B2B invoice-automation product and a coffee roastery. Static HTML and CSS, no frameworks.">
+<meta name="theme-color" content="#0B1634">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Web design concepts, Sisir Kausthubh">
+<meta property="og:description" content="Three landing pages for fictional small businesses. Static HTML and CSS.">
+<meta property="og:image" content="https://captof-omuamua.github.io/work/img/thumb-clinic.webp">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+.g-hero{padding:40px 0 56px}
+.g-hero h1{margin-bottom:16px;max-width:20ch}
+.g-hero .sub{font-size:18px;color:#DCE3EB;max-width:60ch;margin:0}
+.g-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.g-item{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:40px 0;border-bottom:1px solid var(--line);align-items:start}
+.g-item .shot{margin:0}
+.g-item .ix{font:500 12px var(--mono);color:var(--navy);margin-bottom:12px;display:block}
+.g-item h2{font-size:clamp(24px,3vw,30px);margin-bottom:12px}
+.g-item h2 a{color:var(--ink);text-decoration:none}
+.g-item h2 a:hover{text-decoration:underline;text-underline-offset:5px}
+.g-item p{color:var(--muted)}
+.sw{display:flex;gap:0;margin:20px 0 24px;border:1px solid var(--line);width:max-content;max-width:100%}
+.sw i{width:32px;height:24px;display:block}
+.g-item .shot a{display:block}
+@media(min-width:900px){.g-item{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding:48px 0}.g-item:nth-child(even) .shot{order:2}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the three concepts</a>
+<div class="band">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main"><a href="../#work" class="hide-sm">Work</a><a href="../#contact">Contact</a></nav>
+    </header>
+    <div class="g-hero">
+      <p class="crumb" style="margin-top:32px"><a href="../">Portfolio</a> / Web design concepts</p>
+      <h1>Three landing pages for businesses that do not exist.</h1>
+      <p class="sub">Each one is a self-contained page: static HTML and CSS, a little vanilla JavaScript, self-hosted type, no stock photos. Same brief, three different temperaments.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+<section style="padding-top:56px">
+  <div class="wrap">
+    <ol class="g-list" id="list" style="list-style:none">
+      <li class="g-item">
+        <figure class="shot"><a href="clinic/" aria-label="Open the physiotherapy clinic concept"><div class="frame"><img src="img/thumb-clinic.webp" width="960" height="600" alt="Preview of the Harbour Row Physiotherapy page: a dawn-coloured arch with a stylised spine beside a large headline." loading="lazy"></div></a></figure>
+        <div>
+          <span class="ix">01 / Physiotherapy clinic</span>
+          <h2><a href="clinic/">Harbour Row Physiotherapy</a></h2>
+          <p>Calm and trustworthy. Soft type, wide margins, published prices and a first-visit timeline that tells people what the fifty minutes contain.</p>
+          <div class="sw" aria-label="Palette: Harbor dawn"><i style="background:#0F1A30"></i><i style="background:#253952"></i><i style="background:#61687B"></i><i style="background:#B18886"></i><i style="background:#D9AB9E"></i></div>
+          <ul class="chips"><li>Harbor dawn</li><li>Inter</li><li>SVG illustration</li><li><b>AA</b> contrast</li></ul>
+          <a class="more" href="clinic/">View the page &rarr;</a>
+        </div>
+      </li>
+      <li class="g-item">
+        <figure class="shot"><a href="saas/" aria-label="Open the invoice automation concept"><div class="frame"><img src="img/thumb-saas.webp" width="960" height="600" alt="Preview of the Quillbill page: a dark indigo grid hero with an invoice matching queue." loading="lazy"></div></a></figure>
+        <div>
+          <span class="ix">02 / B2B SaaS</span>
+          <h2><a href="saas/">Quillbill, invoice automation</a></h2>
+          <p>Crisp and technical. A product panel built in plain HTML, monospaced numbers, hairline grids and a pricing toggle in twenty lines of script.</p>
+          <div class="sw" aria-label="Palette: Indigo hour"><i style="background:#23284F"></i><i style="background:#403D6E"></i><i style="background:#826897"></i><i style="background:#DBA29E"></i><i style="background:#F4C99E"></i></div>
+          <ul class="chips"><li>Indigo hour</li><li>Inter + JetBrains Mono</li><li>HTML product mock</li><li>Pricing toggle</li></ul>
+          <a class="more" href="saas/">View the page &rarr;</a>
+        </div>
+      </li>
+      <li class="g-item">
+        <figure class="shot"><a href="cafe/" aria-label="Open the coffee roastery concept"><div class="frame"><img src="img/thumb-cafe.webp" width="960" height="600" alt="Preview of the Kiln Street Coffee page: a serif headline beside an illustrated coffee bag." loading="lazy"></div></a></figure>
+        <div>
+          <span class="ix">03 / Roastery and café</span>
+          <h2><a href="cafe/">Kiln Street Coffee</a></h2>
+          <p>Warm and editorial. A masthead, serif display type, a short menu with dotted leaders and bag illustrations drawn once and reused.</p>
+          <div class="sw" aria-label="Palette: Cedar smoke"><i style="background:#1E1A17"></i><i style="background:#3A312A"></i><i style="background:#685C50"></i><i style="background:#A09486"></i><i style="background:#CEC6B9"></i></div>
+          <ul class="chips"><li>Cedar smoke</li><li>Georgia + Inter</li><li>SVG symbols</li><li>Reduced-motion safe</li></ul>
+          <a class="more" href="cafe/">View the page &rarr;</a>
+        </div>
+      </li>
+    </ol>
+    <p class="fine">All three businesses, people, figures and prices are invented. Each page carries a note saying so.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh</span><span><a href="../">Back to the portfolio</a></span></div></footer>
+</body>
+</html>

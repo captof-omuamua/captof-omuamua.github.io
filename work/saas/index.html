@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quillbill | Accounts payable invoice automation (concept design)</title>
+<meta name="description" content="Quillbill reads supplier invoices, matches them to purchase orders and routes the exceptions to a person. Concept design for a fictional B2B product.">
+<meta name="theme-color" content="#23284F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quillbill: supplier invoices, matched before they reach you">
+<meta property="og:description" content="Invoice automation for finance teams of 2 to 40. Concept design, fictional business.">
+<meta property="og:image" content="https://captof-omuamua.github.io/work/img/thumb-saas.webp">
+<link rel="preload" href="../../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323284F'/%3E%3Cpath d='M9 8h14v16H9z' fill='none' stroke='%23F4C99E' stroke-width='2'/%3E%3Cpath d='M12 13h8M12 17h8' stroke='%23F4C99E' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to demo request</a>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z" fill="none" stroke="#F4C99E" stroke-width="2"/><path d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4" stroke="#F4C99E" stroke-width="2"/></svg>Quillbill</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn" href="#demo">Book a demo</a>
+    </header>
+    <div class="hero-grid">
+      <div>
+        <p class="kick"><b>AP automation</b> for teams of 2 to 40</p>
+        <h1>Supplier invoices, matched to the PO <em>before</em> they reach you.</h1>
+        <p class="sub">Quillbill reads each invoice, checks it against the purchase order and the goods receipt, and sends you only the ones that disagree. Your approvers see a reason, not a PDF.</p>
+        <div class="cta">
+          <a class="btn" href="#demo">Book a 25-minute demo</a>
+          <a class="btn ghost" href="#how">See how matching works</a>
+        </div>
+        <p class="fine">Run it on 50 of your own invoices first. No card, no integration needed.</p>
+      </div>
+      <div class="app" aria-label="Product preview: invoice queue">
+        <div class="app-top"><b>Inbox, Tuesday</b><span>38 received / 31 matched / 7 held</span></div>
+        <div class="tscroll">
+        <table class="queue">
+          <caption class="sr">Sample invoice queue</caption>
+          <thead><tr><th scope="col">Supplier</th><th scope="col" class="hm">Invoice</th><th scope="col" class="n">Amount</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td class="v">Halvorsen Packaging</td><td class="id hm">INV-20418</td><td class="n">4,212.00</td><td><span class="pill ok">Matched 3-way</span></td></tr>
+            <tr><td class="v">Brightwater Freight</td><td class="id hm">BF-7731</td><td class="n">1,806.50</td><td><span class="pill rev">Qty differs</span></td></tr>
+            <tr><td class="v">Oakline Stationers</td><td class="id hm">0090213</td><td class="n">312.40</td><td><span class="pill ok">Matched 2-way</span></td></tr>
+            <tr><td class="v">Tern &amp; Mills LLP</td><td class="id hm">TM/2291</td><td class="n">6,500.00</td><td><span class="pill dup">Duplicate?</span></td></tr>
+            <tr><td class="v">Kestrel Cleaning</td><td class="id hm">KC-1184</td><td class="n">940.00</td><td><span class="pill ok">Matched 2-way</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="detail">
+          <div class="hit"><b>BF-7731</b> Brightwater Freight: PO-5520 line 2 expects <b>12</b> pallets, receipt says <b>12</b>, invoice bills <b>14</b>.</div>
+          <div><b>TM/2291</b> same supplier, amount and date as TM/2219, paid 9 days ago. Held for review.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="proof" aria-labelledby="proof-h">
+  <div class="wrap">
+    <h2 id="proof-h" class="sr">Results from the concept pilot</h2>
+    <ul>
+      <li><span class="big">82<small>%</small></span><p>of invoices posted with no human touch after week six</p></li>
+      <li><span class="big">1.4<small>days</small></span><p>from invoice received to approved, down from 9.6</p></li>
+      <li><span class="big">31<small>dupes</small></span><p>caught in the first quarter, worth 112,400 before payment</p></li>
+      <li><span class="big">SOC 2<small>II</small></span><p>audited annually, data stored in the region you choose</p></li>
+    </ul>
+    <p class="src">Concept figures from an invented 14-company pilot. Not real customer data.</p>
+  </div>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kick"><b>01</b> How it works</p><h2 id="how-h">Three checks, in the order an auditor would run them.</h2></div>
+      <p>Most tools stop at reading the PDF. The reading is the easy part. Quillbill's work is in deciding whether this invoice should be paid.</p>
+    </div>
+    <ol class="flow">
+      <li><h3>Read</h3><p>Forward supplier emails to your Quillbill address. Header and line items are extracted, with a confidence score on every field.</p>
+<pre><span class="k">supplier</span> Brightwater Freight
+<span class="k">invoice</span>  BF-7731
+<span class="k">total</span>    1,806.50 <span class="k">99.2%</span></pre></li>
+      <li><h3>Match</h3><p>Each line is compared with the purchase order and the goods receipt. Tolerances are yours: 1 percent, 10 units, whatever policy says.</p>
+<pre><span class="k">PO-5520 L2</span> qty 12
+<span class="k">receipt</span>    qty 12
+<span class="h">invoice    qty 14</span></pre></li>
+      <li><h3>Route</h3><p>Clean invoices go to the ledger. Exceptions go to the budget owner with the mismatch highlighted and one-click accept or dispute.</p>
+<pre><span class="k">clean</span>  31 -> ledger
+<span class="k">held</span>    7 -> owners
+<span class="k">sla</span>     reply in 2d</pre></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features" class="alt" aria-labelledby="feat-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kick"><b>02</b> What you get</p><h2 id="feat-h">The boring parts of accounts payable, handled.</h2></div>
+      <p>Built with controllers who close the books every month and do not want to learn a new workflow to do it.</p>
+    </div>
+    <ul class="feat">
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24"/><path d="M10 11h12M10 16h12M10 21h7" class="a"/></svg><h3>2-way and 3-way matching</h3><p>Compare against POs and receipts with per-supplier tolerances. Matched lines show which rule passed.</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8h24v16H4z"/><path d="M4 9l12 9 12-9" class="a"/></svg><h3>Email and portal intake</h3><p>One address for suppliers, and a drop folder for scans. Attachments, ZIPs and forwarded chains all work.</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="16" r="6"/><circle cx="21" cy="16" r="6" class="a"/></svg><h3>Duplicate detection</h3><p>Fuzzy matching on supplier, number, amount and date. It caught <code>INV-20418</code> and <code>INV20418</code> as the same bill.</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 6v20h20"/><path d="M10 20l5-6 4 3 7-9" class="a"/></svg><h3>Approval rules</h3><p>Route by amount, cost centre or supplier. Delegates, out-of-office and an audit trail of who approved what.</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20M6 16h20M6 24h20"/><path d="M12 5v6M20 13v6M10 21v6" class="a"/></svg><h3>Ledger export</h3><p>CSV, XLSX or API push with your chart of accounts. Coding suggestions learn from your corrections.</p></li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l11 4v8c0 6-5 10-11 12C10 26 5 22 5 16V8z"/><path d="M11 16l4 4 6-8" class="a"/></svg><h3>Bank-detail change checks</h3><p>A supplier whose IBAN changed is held until someone calls the number on file. Fraud rarely looks unusual.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="kick"><b>03</b> Pricing</p><h2 id="price-h">Priced by invoices processed, not by seats.</h2></div>
+      <p>Everyone who approves invoices is free. You pay for volume, and unused volume does not roll into a surprise bill.</p>
+    </div>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" id="p-m" aria-pressed="false">Monthly</button>
+      <button type="button" id="p-y" aria-pressed="true">Annual</button>
+      <span class="save">2 months free on annual</span>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Starter</h3><p class="for">One entity, one ledger, a small finance team.</p>
+        <p class="price"><span data-m="$149" data-y="$124">$124</span><small> /mo</small></p><p class="per">Up to 300 invoices a month</p>
+        <ul><li>2-way matching</li><li>Email intake and ledger export</li><li>Unlimited approvers</li></ul>
+        <a class="btn ghost" href="#demo">Start with 50 invoices</a>
+      </article>
+      <article class="plan hl">
+        <h3>Team</h3><p class="for">POs and receipts in play, several cost centres.</p>
+        <p class="price"><span data-m="$449" data-y="$374">$374</span><small> /mo</small></p><p class="per">Up to 1,500 invoices a month</p>
+        <ul><li>3-way matching with tolerances</li><li>Duplicate and bank-change checks</li><li>Approval rules and delegates</li><li>Coding suggestions</li></ul>
+        <a class="btn" href="#demo">Book a demo</a>
+      </article>
+      <article class="plan">
+        <h3>Scale</h3><p class="for">Multiple entities, audit requirements, SSO.</p>
+        <p class="price"><span data-m="Custom" data-y="Custom">Custom</span></p><p class="per">From 5,000 invoices a month</p>
+        <ul><li>Everything in Team</li><li>SSO and SCIM</li><li>Regional data residency</li><li>Named support engineer</li></ul>
+        <a class="btn ghost" href="#demo">Talk to us</a>
+      </article>
+    </div>
+    <p class="after">Concept pricing in US dollars. Overage is billed at 0.40 per invoice, capped at the next plan.</p>
+  </div>
+</section>
+
+<section id="faq" class="alt" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div><p class="kick"><b>04</b> FAQ</p><h2 id="faq-h">What finance leads ask before the trial.</h2></div>
+    <div class="qs">
+      <details><summary>Which ledgers does it work with?</summary><p>Anything that imports CSV or XLSX works on day one. Direct push is available through our API for ledgers with one. We build the mapping with you during onboarding, usually in an afternoon.</p></details>
+      <details><summary>How accurate is the extraction?</summary><p>On the concept benchmark, header fields were right 98 percent of the time and line items 94 percent. Anything under your confidence threshold goes to a person instead of being guessed.</p></details>
+      <details><summary>What happens when it gets one wrong?</summary><p>You correct the field and the correction is kept for that supplier. Every change is logged with the user and time, so the audit trail shows the fix and who made it.</p></details>
+      <details><summary>Where is our data stored?</summary><p>In the region you choose at signup, encrypted at rest and in transit. Invoice files are deleted on the schedule you set, and ledger exports stay yours.</p></details>
+      <details><summary>Can we try it without connecting anything?</summary><p>Yes. Send us 50 anonymised invoices and we return a matched report in two working days. You decide whether to connect a ledger after seeing it.</p></details>
+      <details><summary>What does onboarding take?</summary><p>Two to five working days for most teams: intake address, supplier import, tolerance rules and one ledger mapping.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="dark" aria-labelledby="demo-h">
+  <div class="wrap book">
+    <div>
+      <p class="kick"><b>05</b> Demo</p>
+      <h2 id="demo-h">Show us a messy month. We will show you the matches.</h2>
+      <p class="lede">A 25-minute call with someone who has run AP. Bring one tricky supplier.</p>
+      <ul class="points">
+        <li><span>MIN 0</span>We look at how invoices reach you today</li>
+        <li><span>MIN 10</span>Live run on a sample batch of yours</li>
+        <li><span>MIN 20</span>Pricing for your volume, in writing</li>
+      </ul>
+    </div>
+    <form id="book-form" novalidate>
+      <div class="row2">
+        <div class="f"><label for="d-name">Name</label><input id="d-name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name" role="alert"></p></div>
+        <div class="f"><label for="d-email">Work email</label><input id="d-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+      </div>
+      <div class="f"><label for="d-area">Invoices per month</label>
+        <select id="d-area" name="area" aria-describedby="e-area"><option value="">Choose a range</option><option>Under 300</option><option>300 to 1,500</option><option>1,500 to 5,000</option><option>More than 5,000</option></select>
+        <p class="err" id="e-area" role="alert"></p></div>
+      <div class="f"><label for="d-msg">Ledger and approval flow <span class="opt">(optional)</span></label><textarea id="d-msg" name="msg" placeholder="Example: NetSuite-style ledger, POs in a spreadsheet, two approvers over 5,000"></textarea></div>
+      <button class="btn" type="submit">Request a demo</button>
+      <p class="hint">Concept design: checked in your browser, sent nowhere.</p>
+      <p class="sent" id="book-ok" tabindex="-1" role="status">Thanks. A real team would reply within one working day. Nothing was sent.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Concept design &mdash; fictional business.</b> Quillbill is not a real product.</span>
+    <span><a href="../">Back to the portfolio gallery</a></span>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script>
+(function(){
+  var m=document.getElementById("p-m"),y=document.getElementById("p-y");
+  function set(annual){
+    m.setAttribute("aria-pressed",String(!annual));y.setAttribute("aria-pressed",String(annual));
+    document.querySelectorAll("[data-m]").forEach(function(e){e.textContent=annual?e.dataset.y:e.dataset.m;});
+  }
+  m.addEventListener("click",function(){set(false)});y.addEventListener("click",function(){set(true)});
+})();
+</script>
+</body>
+</html>
