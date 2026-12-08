@@ -5,7 +5,7 @@ const LINKS = {
   upwork: "https://www.upwork.com/freelancers/~01c7de034bef5d603e",
   freelancer: "https://www.freelancer.com/u/Sisirkausthubh99",
   github: "https://github.com/captof-omuamua",
-  fiverr: "https://www.fiverr.com/sisir" // verify URL
+  fiverr: "https://www.fiverr.com/sisir_k"
 };
 document.querySelectorAll("[data-link]").forEach(a => {
   const url = LINKS[a.dataset.link];
