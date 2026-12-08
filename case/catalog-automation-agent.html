@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>An agent that tags products from photos and asks a person when unsure · Sisir Kausthubh</title>
+<meta name="description" content="Fetch, tag, auto-approve or ask a reviewer, write back. Crash-safe, and connected to the tools a shop already uses.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / AI agents and automation</p>
+      <h1>An agent that tags products from photos and asks a person when unsure</h1>
+      <p class="sub">Fetch, tag, auto-approve or ask a reviewer, write back. Crash-safe, and connected to the tools a shop already uses.</p>
+      <ul class="stack" aria-label="Stack"><li>LangGraph</li><li>vLLM + Qwen3.5-4B (fine-tuned)</li><li>FastAPI</li><li>MCP server</li><li>n8n</li><li>Shopify GraphQL</li><li>Slack, Google Sheets</li><li>Docker</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Online catalogues need attributes such as neckline or heel height for search filters, but sellers leave them blank or get them wrong. Filling them by hand does not scale, and an unattended model needs a safety net.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Tag.</strong> A fine-tuned vision model (from visual-product-tagging) answers from the allowed values only, with a confidence score.</p><p><strong>Route.</strong> Confidence at or above 0.72, chosen on validation for a 95% accuracy target, is written back. Anything lower pauses for a person. In QC mode, a listing whose stated value the model confidently contradicts is flagged instead.</p><p><strong>Pause and resume.</strong> A waiting product is a paused LangGraph thread. Approving it in the review page, the API, Google Sheets or from Claude resumes that thread.</p><p><strong>Write safely.</strong> Every write carries an idempotency key, so a retried or replayed write is applied once. Only temporary errors are retried.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><dl class="results"><div><dt>79.2%</dt><dd>of 1,610 test products tagged automatically at 94.6% accuracy; 20.8% go to a reviewer. After review: 95.7%.</dd></div><div><dt>67.8%</dt><dd>of wrong listing attributes caught in QC mode at 90.0% precision, with false alarms on 1.8% of correct listings.</dd></div><div><dt>0 / 0</dt><dd>products lost / written twice with 10% of API calls failing, 5% of replies lost and the agent killed mid-run (1,000 products).</dd></div><div><dt>45 /s</dt><dd>products per second with FP8 weights on an RTX 5090 laptop GPU (30 with bf16), about INR 0.35 per 1,000.</dd></div></dl><div class="prose"><ul><li>Measured on ImplicitAVE (hand-checked test set, 1,610 products); every threshold chosen on a separate dev set.</li><li>QC is measured on synthetic random corruptions, which are easier to spot than real seller mistakes, so treat 67.8% as an upper-end estimate.</li><li>The Shopify connector is tested against recorded API responses, not a live store. The review page has no login: keep the API on localhost or put it behind auth.</li><li>Two measurements changed the code: a parity check caught a silent 46-point accuracy drop from a JSON formatting flag, and profiling found per-step checkpointing was costing 10 products per second.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/catalog-review-queue.webp" width="800" height="609" loading="lazy" alt="Review queue page listing products waiting for a person to pick an attribute value."></div><figcaption>The review queue.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/catalog-throughput.webp" width="1600" height="640" loading="lazy" alt="Chart of throughput for the tagger alone and the full agent, in bf16 and FP8."></div><figcaption>Throughput: tagger alone versus full agent, bf16 versus FP8.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/catalog-automation-agent" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="site-concierge.html"><small>Previous</small><strong>site-concierge: a website assistant that answers from your pages or takes a lead</strong></a>
+      <a href="visual-product-tagging.html"><small>Next</small><strong>A 4B vision model that tags product attributes close to GPT-4V</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Have a routine task an agent could do, with a person for the odd cases?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

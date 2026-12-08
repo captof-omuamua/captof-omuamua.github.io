@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>site-concierge: a website assistant that answers from your pages or takes a lead · Sisir Kausthubh</title>
+<meta name="description" content="One script line adds a chat widget that cites the page each answer came from. When the site does not have the answer, it says so and offers to take the visitor's details.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / AI chatbots and RAG</p>
+      <h1>site-concierge: a website assistant that answers from your pages or takes a lead</h1>
+      <p class="sub">One script line adds a chat widget that cites the page each answer came from. When the site does not have the answer, it says so and offers to take the visitor's details.</p>
+      <ul class="stack" aria-label="Stack"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>BM25 + bge-small embeddings (ONNX)</li><li>MiniLM cross-encoder</li><li>Qwen2.5-1.5B (llama.cpp) or Claude, optional</li><li>Shadow DOM widget</li><li>pytest (67 tests)</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>A small-business site gets the same questions again and again (prices, hours, insurance), and a generic chatbot will happily make up an answer. A wrong price or policy is worse than no chatbot, and a visitor with a question the site cannot answer is a lost lead.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Crawl your site.</strong> Same domain only, <code>robots.txt</code> obeyed, sitemap read, rate-limited. Each page is split into chunks that keep the URL and heading path. PDFs, Markdown and text files go through the same chunker.</p><p><strong>Retrieve, then decide whether to answer.</strong> BM25 plus a small CPU embedding model, then a cross-encoder and a small logistic gate over eight signals. Below the line it refuses, shows a lead form, and logs the question as unanswered.</p><p><strong>Answer with sources.</strong> The default backend quotes sentences from your own pages, so it cannot invent anything. A local model or Claude can be switched on for smoother wording; if one is unreachable it falls back to the quoting backend. No API key is needed to run it.</p><p><strong>Embed and run.</strong> One <code>&lt;script&gt;</code> line before <code>&lt;/body&gt;</code> (WordPress, Shopify and Wix instructions are in the README). The admin page shows conversations with their sources, unanswered questions grouped and counted, leads with CSV export, and a re-crawl button.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Frozen final test: 30 answerable and 30 unanswerable questions, extractive backend unless stated</caption><thead><tr><th scope='col'>Refusal gate</th><th scope='col'>Correct refusal</th><th scope='col'>False refusal</th><th scope='col'>Answer has fact</th></tr></thead><tbody><tr><td>Gate v1, extractive</td><td class="n">66.7%</td><td class="n">10.0%</td><td class="n">86.7%</td></tr><tr class="hl"><td>Gate v2, extractive (shipped)</td><td class="n">86.7%</td><td class="n">20.0%</td><td class="n">80.0%</td></tr><tr><td>Gate v1, local Qwen2.5-1.5B</td><td class="n">86.7%</td><td class="n">10.0%</td><td class="n">80.0%</td></tr><tr><td>Gate v2, local Qwen2.5-1.5B</td><td class="n">93.3%</td><td class="n">20.0%</td><td class="n">70.0%</td></tr></tbody></table></div><dl class="results"><div><dt>86.7%</dt><dd>of unanswerable questions correctly refused with gate v2 (66.7% with v1); 93.3% with the local model.</dd></div><div><dt>20.0%</dt><dd>false refusals with v2: 6 of 30 answerable questions refused, up from 10.0% with v1.</dd></div><div><dt>168 ms</dt><dd>median time per question on a laptop CPU, 273 ms at the 95th percentile (extractive, v2).</dd></div><div><dt>73.3%</dt><dd>of answers cite the right page with v2 (83.3% with v1).</dd></div><div><dt>67</dt><dd>tests: crawler, chunking, retrieval, refusal, leads, API and backends.</dd></div></dl><div class="prose"><ul><li>The goal was at least 90% correct refusal with at most 5% false refusal. It was not reached. Gate v2 buys 20 points of correct refusal and pays for it with 10 points of false refusal: it now refuses short factual questions such as "what number do I call".</li><li>The final test was written and hashed before the v2 gate existed and was run once per backend and gate version. With 30 questions per class, one question is 3.3 points, and I wrote the questions myself on one fictional dental-practice site.</li><li>Still let through on the final test: the ferry departure time, an insurance annual maximum, a toothbrush brand and dentures, where the passage shares most words with the question but lacks the asked-for fact. The earlier question sets were tuned on or seen, so their numbers are not out-of-sample.</li><li>The Claude backend is covered by unit tests against a mocked transport only; it has not been run live. Gate weights are fitted to the demo site, so refit them on your own questions.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/concierge-widget.webp" width="1280" height="860" loading="lazy" alt="Demo dental-practice website with the chat widget open, showing two answers about a cleaning price and accepted insurance, each with a linked source."></div><figcaption>The widget on the fictional demo site: two cited answers.</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/concierge-unanswered.webp" width="1280" height="640" loading="lazy" alt="Admin page listing unanswered visitor questions grouped and counted."></div><figcaption>Admin: unanswered questions, a to-do list of pages to write.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/site-concierge" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="docs-rag-assistant.html"><small>Previous</small><strong>Chat with your documents, with every answer cited and checked</strong></a>
+      <a href="catalog-automation-agent.html"><small>Next</small><strong>An agent that tags products from photos and asks a person when unsure</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Want a website assistant that cites your pages and captures the leads it cannot answer?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

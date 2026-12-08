@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sheet Doctor: messy workbook in, clean workbook and dashboard out · Sisir Kausthubh</title>
+<meta name="description" content="Fixes only what is unambiguous, flags the rest, and logs every change by cell.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Excel and CSV cleanup</p>
+      <h1>Sheet Doctor: messy workbook in, clean workbook and dashboard out</h1>
+      <p class="sub">Fixes only what is unambiguous, flags the rest, and logs every change by cell.</p>
+      <ul class="stack" aria-label="Stack"><li>Python 3.10+</li><li>uv</li><li>FastAPI upload page</li><li>Native Excel charts</li><li>Self-contained HTML dashboard</li><li>pytest (65 tests)</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Spreadsheets with stray spaces, numbers stored as text, mixed date formats, duplicate rows and misspelled categories cost hours of manual cleanup, and nobody trusts the totals afterwards.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p>One command turns an .xlsx or .csv into three things: a cleaned workbook (Summary, Monthly trend, Variance vs previous month, Issues, one formatted sheet per input sheet), a one-file HTML dashboard that opens offline, and an issues CSV with every change and flag by original row number.</p><p>Rules fix only the unambiguous: trim whitespace, parse <code>1,00,000</code> and <code>100,000</code> grouping, currency prefixes, many date formats, and rare spelling variants of a dominant category. Day-versus-month order is inferred from evidence in the same column.</p><p>The ambiguous cases are flagged, never changed: a date with no evidence for dd/mm or mm/dd, a date that does not exist, a look-alike category equally close to two values, same ID with different values, totals that do not add up. Outlier and mismatch rows are held out of the analytics until reviewed.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><dl class="results"><div><dt>5,281 / 5,283</dt><dd>planted issues detected on the seed-42 test workbook (99.96% recall, 100% precision).</dd></div><div><dt>4,558 / 4,558</dt><dd>cell auto-fixes correct. Row removals: 151 of 151 correct.</dd></div><div><dt>99.93%</dt><dd>recall on five other seeds (25,000 rows), precision 100.00%, 22,724 of 22,724 cell fixes correct.</dd></div><div><dt>4.4 s</dt><dd>engine time per 5,000-row file.</dd></div></dl><div class="prose"><ul><li>The test data comes from my own generator, with the planted issues recorded in a ground-truth file. The engine was tuned against it: the first run on seed 42 scored 99.1% recall with 3 wrong auto-fixes, and rules were added after that. Seed 42 is in-sample; the other seeds are fresh draws from the same generator.</li><li>Real client files contain patterns the generator does not, so expect lower recall and some false positives. The value of the table is that each rule behaves as documented and unclear cases are flagged rather than fixed.</li><li>Weakest rules: outlier recall 96.8% on the held-out seeds, category variants 99.7%.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot crop"><div class="frame"><img src="../assets/img/dashboard.webp" width="1280" height="2500" loading="lazy" alt="Generated HTML dashboard with revenue tiles, monthly revenue chart, category and region breakdowns and a data-quality panel."></div><figcaption>The generated dashboard (top of the page).</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/excel-issues.webp" width="1600" height="728" loading="lazy" alt="Issues sheet of the cleaned Excel workbook, listing sheet, row, column, original value, new value, rule and action."></div><figcaption>The Issues sheet, rendered by real Excel.</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/excel-cleaned-orders.webp" width="1600" height="819" loading="lazy" alt="Cleaned orders sheet in Excel with a styled header, filters and flagged cells shaded."></div><figcaption>A cleaned sheet: styled header, filters, frozen pane, flagged cells shaded.</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/app-result.webp" width="1280" height="1500" loading="lazy" alt="Result page of the upload app after cleaning a file."></div><figcaption>Upload page result.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/sheet-doctor" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="document-extraction-pipeline.html"><small>Previous</small><strong>Receipts and GST invoices to checked spreadsheet rows</strong></a>
+      <a href="scrape-kit.html"><small>Next</small><strong>scrape-kit: scrapers that validate, resume and report changes</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Have a spreadsheet nobody trusts?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>lead-verify: clean and verify a lead list before you send · Sisir Kausthubh</title>
+<meta name="description" content="Drop in a CSV or XLSX with any column layout. Get back a cleaned workbook and a one-page report: which rows are safe to send, which are risky, which to drop, and why.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Excel and CSV cleanup</p>
+      <h1>lead-verify: clean and verify a lead list before you send</h1>
+      <p class="sub">Drop in a CSV or XLSX with any column layout. Get back a cleaned workbook and a one-page report: which rows are safe to send, which are risky, which to drop, and why.</p>
+      <ul class="stack" aria-label="Stack"><li>Python 3.12</li><li>uv</li><li>dnspython (MX lookups)</li><li>rapidfuzz</li><li>openpyxl, native Excel charts</li><li>FastAPI upload page</li><li>pytest</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Lead lists arrive as a merge of exports with different headers, mixed phone formats and near-duplicates. Bounced emails hurt sender reputation, duplicates annoy prospects, and "john smith / JOHN SMITH / Smith, John" makes personalisation embarrassing.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Detect and normalise.</strong> Columns are matched from the header and from the values, with the mapping printed and overridable in YAML. Names are split and re-cased, phones converted to E.164, websites reduced to a domain.</p><p><strong>Check the email.</strong> Syntax, typo domains (<code>gmial.com</code> corrected and logged), disposable domains, role accounts such as <code>info@</code>, and an MX lookup with A-record fallback. Close lookalikes of big providers are only suggested, never applied.</p><p><strong>Dedupe and explain.</strong> Same mailbox, same phone, or fuzzy name match at the same company. The most complete record survives and every merge is listed. Different people sharing a phone or a mailbox are not merged; they go to a Review sheet. Each row ends as valid, risky or invalid with plain-English reasons, and every edited cell is in a Changes sheet.</p><p><strong>No mailbox probing, on purpose.</strong> It does not connect to mail servers to ask whether a mailbox exists: that gets your IP blocklisted and is unreliable on catch-all domains. It runs on your machine, and the only network traffic is DNS for the domain part of addresses (or none with <code>--offline</code>).</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><dl class="results"><div><dt>99.6%</dt><dd>F1 for duplicate-pair detection, mean of three seeds of 5,000 synthetic leads (precision 99.5%, recall 99.7%).</dd></div><div><dt>100%</dt><dd>F1 on bad syntax, disposable, role-account and no-MX checks, on the same lists. Disposable recall is 100% by construction.</dd></div><div><dt>99.7%</dt><dd>F1 on bad phone numbers; typo-domain detection F1 is 99.3%.</dd></div><div><dt>70.0%</dt><dd>of planted typo domains auto-corrected (67.6 to 71.3 across seeds). The rest are flagged with a suggestion.</dd></div><div><dt>~6 s</dt><dd>per run of 5,000 rows.</dd></div></dl><div class="prose"><ul><li>The test lists are synthetic, with planted problems of known type and a fake DNS resolver. The generator and the rules were written by the same person, so the table shows the pipeline does what it claims on realistic mess; it is not an accuracy estimate for your data.</li><li>Typo handling is deliberately conservative, so roughly 30% of typos need a human look. Duplicate precision is not 100%: a few hard negatives (a same-surname colleague, a shared role mailbox) were merged by mistake, and every merge is logged so it can be undone.</li><li>Real DNS was only smoke-tested on small lists. The Excel Summary sheet and its charts were checked structurally, not rendered, because no Excel or LibreOffice was available.</li><li>MacLeod-style surnames are not re-cased, and there is no .xls support (save as .xlsx).</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots one"><figure class="shot crop"><div class="frame"><img src="../assets/img/lead-verify-report.webp" width="1280" height="2050" loading="lazy" alt="One-page HTML cleaning report: rows in and out, valid, risky and invalid counts, a status bar, top issues, column mapping, changes by rule and email domains."></div><figcaption>The cleaning report for a synthetic 5,000-row list (simulated DNS).</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/lead-verify" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="scrape-kit.html"><small>Previous</small><strong>scrape-kit: scrapers that validate, resume and report changes</strong></a>
+      <a href="docs-rag-assistant.html"><small>Next</small><strong>Chat with your documents, with every answer cited and checked</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Have a lead list you are afraid to send?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

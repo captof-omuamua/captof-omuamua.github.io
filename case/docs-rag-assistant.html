@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Chat with your documents, with every answer cited and checked · Sisir Kausthubh</title>
+<meta name="description" content="Page-cited answers over SEC filings. Code verifies each quote, and the system says so when the answer is not in the documents.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / AI chatbots and RAG</p>
+      <h1>Chat with your documents, with every answer cited and checked</h1>
+      <p class="sub">Page-cited answers over SEC filings. Code verifies each quote, and the system says so when the answer is not in the documents.</p>
+      <ul class="stack" aria-label="Stack"><li>Docling</li><li>Qdrant (dense + BM25)</li><li>Qwen3-Embedding / Reranker</li><li>Gemma 4 26B on vLLM</li><li>Claude Haiku, Sonnet, Opus</li><li>AWS Lambda + API Gateway</li><li>Terraform</li><li>CloudWatch</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Questions about long filings need the right figure from the right page, sometimes from two statements at once. A chatbot that answers confidently from the wrong page is worse than none.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p>Parse with Docling (tables kept, page numbers kept), split into about 512-token chunks, index in Qdrant with dense and BM25 search, and rerank.</p><p><strong>Search for each figure, not just the question.</strong> A ratio like operating cash flow over current liabilities needs two statements, so the model first lists the figures it needs and each is searched in the right filing.</p><p><strong>Facts before answers.</strong> The model lists each figure with its source before it answers, and code checks every fact against the source it names. A figure not on the cited page is never shown as a citation.</p><p>It began as a fully local system on one laptop GPU, was then evaluated against three Claude models under a protocol written down before the first paid call, and was deployed as a serverless service on AWS Sydney with alarms, a cost circuit breaker, a budget alert and staged releases, all in Terraform.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>FinanceBench, 102 held-out test questions, all 84 filings searched at once (run 1)</caption><thead><tr><th scope='col'>Model</th><th scope='col'>Correct</th><th scope='col'>Median s</th><th scope='col'>$ per 1,000 answers</th></tr></thead><tbody><tr><td>Local Gemma 4 26B (laptop GPU)</td><td class="n">64.7%</td><td class="n">3.8</td><td class="n">electricity only</td></tr><tr class="hl"><td>Claude Haiku 5.5</td><td class="n">81.4%</td><td class="n">6.2</td><td class="n">0.90</td></tr><tr><td>Claude Sonnet 5.5</td><td class="n">85.3%</td><td class="n">7.5</td><td class="n">15.70</td></tr><tr><td>Claude Opus 5.5</td><td class="n">91.2%</td><td class="n">9.8</td><td class="n">33.30</td></tr></tbody></table></div><dl class="results"><div><dt>98-99%</dt><dd>correct refusals, all four models, when the company's filings are removed from the index.</dd></div><div><dt>64.7%</dt><dd>local model, no per-answer cost, needs a 24 GB GPU. Mean of three runs: 65.0%.</dd></div><div><dt>81.4%</dt><dd>Claude Haiku 5.5 for $0.90 per 1,000 answers; the model I deployed, chosen for cost.</dd></div><div><dt>19% / 50%</dt><dd>published GPT-4-Turbo results on FinanceBench (shared-store and single-filing), with caveats in the README.</dd></div></dl><div class="prose"><ul><li>Trade-off, stated plainly: the more accurate the model, the slower and dearer it is. Opus is 26.5 points above the local model at $33.30 per 1,000 answers; Haiku gets +16.7 points for $0.90.</li><li>Grading is a number-within-1% check, then the majority of three judge models. One judge is a Claude model and it also judges Claude answers.</li><li>Hidden-instruction attacks that succeeded (of 50): local 31, Haiku 3, Sonnet 23, Opus 6.</li><li>The live demo is currently switched off to avoid running costs; the README holds the screenshots and the monitoring set-up.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/rag-results.webp" width="1600" height="818" loading="lazy" alt="Bar chart of FinanceBench accuracy for a local model and three Claude models next to published numbers."></div><figcaption>Results next to published FinanceBench numbers.</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/rag-demo-answer.webp" width="928" height="1110" loading="lazy" alt="Demo page answering a question about a filing, with page citations listed under the answer."></div><figcaption>The demo page: an answer with its page citations.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/docs-rag-assistant" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="lead-verify.html"><small>Previous</small><strong>lead-verify: clean and verify a lead list before you send</strong></a>
+      <a href="site-concierge.html"><small>Next</small><strong>site-concierge: a website assistant that answers from your pages or takes a lead</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Want an assistant that cites its sources and admits when it doesn't know?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

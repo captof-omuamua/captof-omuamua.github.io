@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>scrape-kit: scrapers that validate, resume and report changes · Sisir Kausthubh</title>
+<meta name="description" content="Config-driven spiders that crawl politely, validate every record and tell you what changed since the last run.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Web scraping and data pipelines</p>
+      <h1>scrape-kit: scrapers that validate, resume and report changes</h1>
+      <p class="sub">Config-driven spiders that crawl politely, validate every record and tell you what changed since the last run.</p>
+      <ul class="stack" aria-label="Stack"><li>httpx + selectolax</li><li>Playwright Chromium</li><li>SQLite</li><li>pydantic</li><li>YAML configs</li><li>Formatted Excel export</li><li>pytest (23 tests)</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>One-off scraping scripts break silently, hand over messy data and cannot tell you what changed since last week.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p>One YAML file per site (start URL, item selector, fields, pagination, optional detail pages). Static pages use httpx and selectolax; JavaScript and infinite-scroll pages use Playwright.</p><p>Reliability: robots.txt is checked per host (a missing file means allowed, an unreadable one means blocked), requests have a minimum delay with jitter, retries back off exponentially and honour <code>Retry-After</code>, and one failed page never kills a run.</p><p>The crawl queue and every parsed page are committed to SQLite, so <code>scrape run books --resume</code> continues after a crash without refetching finished pages.</p><p>Records are deduplicated on a configured key, then validated. Each run produces a quality report, and <code>scrape diff</code> lists new items, removed items and price changes. Exports: CSV, formatted Excel, JSON, and a self-contained HTML run report.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><dl class="results"><div><dt>1,000</dt><dd>books scraped from 1,050 pages in 491 s, 100% passing validation (one run, 2026-12-07).</dd></div><div><dt>100</dt><dd>quotes from each of three spiders (static, JavaScript-rendered, infinite scroll): the same 100, a cross-check between engines.</dd></div><div><dt>16.7%</dt><dd>pass rate on a hand-made dirty page (7 records, 1 duplicate, 5 invalid), showing the validator does catch problems.</dd></div><div><dt>23</dt><dd>offline tests: extraction, validation, resume, retry and backoff, robots, rate limiting, diff logic, exports.</dd></div></dl><div class="prose"><ul><li>Only sites built for scraping practice were crawled, at a 0.25 s minimum delay. They serve clean data, so 100% validation shows the pipeline works, not that the validator is lenient.</li><li>Run time is dominated by the polite delay: about 2 pages per second. 0 retries and 0 failed pages occurred in these runs; retry behaviour is proven in tests with a mocked transport.</li><li>The second run in the report screenshot is simulated by perturbing stored data, and it is labelled as simulated in the database and the report. A real second run produces a real diff.</li><li>The README is explicit about legal limits: honour robots.txt and terms of service, no personal data without a lawful basis, no bypassing logins or bot protection. Adapting the kit to a new site is typically an hour or two of selector work.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot crop"><div class="frame"><img src="../assets/img/report-books-simulated.webp" width="1200" height="1800" loading="lazy" alt="HTML run report for the books spider with summary, quality table and a simulated price-change list."></div><figcaption>Run report for the books spider (second run simulated).</figcaption></figure><figure class="shot crop"><div class="frame"><img src="../assets/img/report-quality-issues.webp" width="1200" height="1500" loading="lazy" alt="Run report for a dirty test page showing invalid records, a duplicate and a 16.7 percent pass rate."></div><figcaption>The quality report on a deliberately dirty page.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/scrape-kit" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="sheet-doctor.html"><small>Previous</small><strong>Sheet Doctor: messy workbook in, clean workbook and dashboard out</strong></a>
+      <a href="lead-verify.html"><small>Next</small><strong>lead-verify: clean and verify a lead list before you send</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Need data from the web, on a schedule, that you can trust?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

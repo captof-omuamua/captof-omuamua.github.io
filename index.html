@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Sisir Kausthubh · AI/ML and automation engineer</title>
+<meta name="description" content="I build scrapers, spreadsheet and lead-list cleaners, document extraction, RAG assistants, website chatbots and AI agents, and publish the measurements. Freelance on Upwork, Freelancer and Fiverr.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+
+<div class="band">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="#top">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work" class="hide-sm">Work</a>
+        <a href="#services" class="hide-sm">Services</a>
+        <a href="#process" class="hide-sm">How I work</a>
+        <a href="#about" class="hide-sm">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="top">
+      <div>
+        <p class="kick">Freelance and open to full-time roles</p>
+        <h1>I turn messy data and documents into systems you can check.</h1>
+        <p class="sub">I build scrapers, spreadsheet cleaners, invoice extraction, RAG assistants and AI agents. Each one ships with a measured result, not an adjective.</p>
+        <div class="cta">
+          <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="#work">See the work</a>
+        </div>
+        <p class="where">Also on <a data-link="freelancer" href="https://www.freelancer.com/u/Sisirkausthubh99">Freelancer</a>, <a data-link="fiverr" href="#contact">Fiverr</a> and <a data-link="github" href="https://github.com/captof-omuamua">GitHub</a>.</p>
+      </div>
+
+      <section class="demo" id="demo" aria-label="Live demo: cleaning a messy spreadsheet" style="padding:0">
+        <div class="demo-top">
+          <span class="t">orders_raw.csv &middot; 8 made-up rows</span>
+          <span class="acts">
+            <button type="button" class="btn ghost reset">Reset</button>
+            <button type="button" class="btn go">Clean it</button>
+          </span>
+        </div>
+        <div class="sheet-scroll"><table class="sheet"></table></div>
+        <ol class="log" aria-label="Change log"></ol>
+        <div class="tally" aria-hidden="false"></div>
+        <p class="demo-note">Runs in your browser. It reads the column before it decides: day-first dates only because <span class="mono">25/03/24</span> proves it, and anything unclear is flagged, not guessed. Same rules at scale: <a href="case/sheet-doctor.html">Sheet Doctor</a>.</p>
+        <p class="sr sr-live" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="proof">
+  <div class="wrap">
+    <ul>
+      <li><span class="big">84.0<small>F1</small></span><p>Field-level score reading receipts, level with the published Donut baseline (83.3 on the same scorer).<span>document-extraction-pipeline</span></p></li>
+      <li><span class="big">0 <small>lost</small></span><p>Products lost or written twice when 10% of API calls failed and the agent was killed mid-run.<span>catalog-automation-agent</span></p></li>
+      <li><span class="big">98&ndash;99<small>%</small></span><p>Correct refusals when the answer is not in the documents, across all four models tested.<span>docs-rag-assistant</span></p></li>
+      <li><span class="big">7.7<small>x faster</small></span><p>Robot-policy decisions at the same 82.0% task success over 400 episodes.<span>efficient-smolvla-voice-to-action</span></p></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <p class="label"><span class="n">01</span> Selected work</p>
+    <div class="sec-head">
+      <h2>Nine public projects. Each has code, a README and the numbers behind it.</h2>
+      <p>I report results on held-out data, name the weak spots, and say when something did not work. Open any case study for the problem, approach, measurements and stack.</p>
+    </div>
+
+    <div class="work">
+      <article class="proj">
+        <div>
+          <span class="ix">01 &middot; Document extraction</span>
+          <h3><a href="case/document-extraction-pipeline.html">Receipts and GST invoices to checked spreadsheet rows</a></h3>
+          <p>A fine-tuned 4B vision model reads the page. Business rules check totals, tax and GSTIN. Only documents where everything is certain skip a person; the rest wait in a review page with the doubtful field highlighted.</p>
+          <ul class="chips"><li><b>84.0</b> field F1 on CORD</li><li><b>76 / 76</b> planted errors stopped</li><li><b>2.3</b> pages/s on one laptop GPU</li></ul>
+          <a class="more" href="case/document-extraction-pipeline.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/document-extraction-pipeline" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/doc-extraction-review.webp" width="1220" height="1000" loading="lazy" alt="Review page for one invoice: the scanned page on the left, extracted fields on the right, with a warning that the seller GSTIN fails its checksum."></div><figcaption>Review page: a misread GSTIN is caught by the checksum and highlighted.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">02 &middot; Excel and CSV cleanup</span>
+          <h3><a href="case/sheet-doctor.html">Sheet Doctor: messy workbook in, clean workbook and dashboard out</a></h3>
+          <p>Fixes only what is unambiguous, flags the rest, and logs every change cell by cell. Output is a formatted workbook with native Excel charts, an issue log and a one-file HTML dashboard.</p>
+          <ul class="chips"><li><b>5,281 / 5,283</b> planted issues found</li><li><b>4,558 / 4,558</b> auto-fixes correct</li><li><b>65</b> tests</li></ul>
+          <a class="more" href="case/sheet-doctor.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/sheet-doctor" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/dashboard.webp" width="1280" height="2500" loading="lazy" alt="Generated HTML dashboard with revenue tiles, a monthly revenue chart and a data-quality panel."></div><figcaption>The generated dashboard (top of the page). One self-contained HTML file.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">03 &middot; Scraping and data pipelines</span>
+          <h3><a href="case/scrape-kit.html">scrape-kit: scrapers that validate, resume and report changes</a></h3>
+          <p>Config-driven spiders that crawl politely, validate every record, resume after a crash and report what changed between runs. Output as CSV, formatted Excel or JSON.</p>
+          <ul class="chips"><li><b>1,000</b> books, 100% valid</li><li><b>23</b> offline tests</li><li><b>2</b> engines: httpx, Playwright</li></ul>
+          <a class="more" href="case/scrape-kit.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/scrape-kit" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/report-books-simulated.webp" width="1200" height="1800" loading="lazy" alt="HTML run report for the books spider showing a summary, data-quality table and price-change list."></div><figcaption>Run report. The price changes in this one are simulated and labelled as such.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">04 &middot; Lead-list cleaning</span>
+          <h3><a href="case/lead-verify.html">lead-verify: clean and verify a lead list before you send</a></h3>
+          <p>Any column layout in, cleaned workbook and one-page report out. Every row is valid, risky or invalid with a reason, duplicates are merged and listed, and every edited cell is logged. It checks domains by DNS and never probes mailboxes.</p>
+          <ul class="chips"><li><b>99.6%</b> duplicate-pair F1</li><li><b>70%</b> of typo domains auto-fixed, rest flagged</li><li><b>~6 s</b> per 5,000 rows</li></ul>
+          <a class="more" href="case/lead-verify.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/lead-verify" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/lead-verify-report.webp" width="1280" height="2050" loading="lazy" alt="One-page cleaning report with valid, risky and invalid counts, a status bar, top issues and the detected column mapping."></div><figcaption>The cleaning report for a synthetic 5,000-row list (simulated DNS).</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">05 &middot; Chatbots and RAG</span>
+          <h3><a href="case/docs-rag-assistant.html">Chat with your documents, with every answer cited and checked</a></h3>
+          <p>Page-cited answers over SEC filings. Code checks that each quote is on the cited page, and the system refuses when the answer is not there. Tested with a local model and three Claude models, then deployed on AWS with cost limits.</p>
+          <ul class="chips"><li><b>64.7%</b> local &middot; <b>81.4&ndash;91.2%</b> Claude</li><li><b>98&ndash;99%</b> correct refusals</li><li><b>102</b> FinanceBench questions</li></ul>
+          <a class="more" href="case/docs-rag-assistant.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/docs-rag-assistant" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/rag-results.webp" width="1600" height="818" loading="lazy" alt="Bar chart of FinanceBench accuracy for a local model and three Claude models next to published numbers."></div><figcaption>Accuracy on 102 held-out questions, next to published FinanceBench numbers.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">06 &middot; Chatbots and RAG</span>
+          <h3><a href="case/site-concierge.html">site-concierge: a website assistant that answers from your pages or takes a lead</a></h3>
+          <p>One script line adds a chat widget that cites the page behind each answer. When the site does not say, it refuses and offers a lead form. Admin page with unanswered questions and leads. Runs with no API key.</p>
+          <ul class="chips"><li><b>86.7%</b> correct refusals, <b>20.0%</b> false refusals</li><li><b>168 ms</b> median answer</li><li><b>60</b> frozen test questions</li></ul>
+          <a class="more" href="case/site-concierge.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/site-concierge" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/concierge-widget.webp" width="1280" height="860" loading="lazy" alt="Demo dental-practice website with the chat widget open, showing two answers with linked sources."></div><figcaption>The widget on a fictional demo site. The refusal gate is the weak spot, and the case study says so.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">07 &middot; AI agents and automation</span>
+          <h3><a href="case/catalog-automation-agent.html">An agent that tags products from photos and asks a human when unsure</a></h3>
+          <p>Fetch, tag, auto-approve or ask a reviewer, write back. Writes are idempotent, so retries and crashes do not duplicate work. Connects to Shopify, n8n, Slack, Google Sheets and Claude over MCP.</p>
+          <ul class="chips"><li><b>79.2%</b> auto-tagged at <b>94.6%</b></li><li><b>0</b> lost, <b>0</b> written twice</li><li><b>45</b> products/s</li></ul>
+          <a class="more" href="case/catalog-automation-agent.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/catalog-automation-agent" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/catalog-review-queue.webp" width="800" height="609" loading="lazy" alt="Review queue page listing products waiting for a person to pick an attribute value."></div><figcaption>The review queue for products the agent is not sure about.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">08 &middot; Computer vision</span>
+          <h3><a href="case/visual-product-tagging.html">A 4B vision model that tags product attributes near GPT-4V level</a></h3>
+          <p>Fine-tuned in 48 minutes on one laptop GPU. 85.3% on a hand-checked public benchmark against 86.8% for GPT-4V, with a confidence score so uncertain answers go to a person.</p>
+          <ul class="chips"><li><b>85.3%</b> vs GPT-4V <b>86.8%</b></li><li><b>INR 0.67</b> per 1,000 products</li><li><b>48</b> min fine-tune</li></ul>
+          <a class="more" href="case/visual-product-tagging.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/visual-product-tagging" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/tagging-review.webp" width="960" height="570" loading="lazy" alt="Line chart of accuracy of auto-accepted products against the share auto-accepted, with a dashed line at the 95% accuracy target."></div><figcaption>Accuracy of auto-accepted answers as the cut-off moves: the rest go to a person.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">09 &middot; Robotics prototype</span>
+          <h3><a href="case/efficient-smolvla-voice-to-action.html">Faster robot policy, plus a voice-to-action pipeline</a></h3>
+          <p>Three changes, nothing retrained, make each SmolVLA decision 7.7x faster with the same task success in the LIBERO simulator. A spoken command goes through Whisper and a small router to the robot, and refuses what it cannot do.</p>
+          <ul class="chips"><li><b>7.7x</b> faster, <b>7.6x</b> less energy</li><li><b>82.0%</b> success, unchanged</li><li><b>400</b> episodes</li></ul>
+          <a class="more" href="case/efficient-smolvla-voice-to-action.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/efficient-smolvla-voice-to-action" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/smolvla-meters.webp" width="1600" height="900" loading="lazy" alt="Side-by-side frames of the original and tuned robot policy with think-time and energy counters."></div><figcaption>Same episode, original and tuned, with measured time and energy per decision.</figcaption></figure>
+      </article>
+    </div>
+    <p class="soon"><b>Coming soon:</b> a voice receptionist for small businesses. Not public yet, so no numbers here.</p>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="wrap">
+    <p class="label"><span class="n">02</span> Services</p>
+    <div class="sec-head">
+      <h2>Six things I can start on this week.</h2>
+      <p>Each maps to a gig I offer. Send a sample of your data or documents and I will tell you what is realistic before you commit.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc"><span class="ix">S1</span><h3>Web scraping and data pipelines</h3>
+        <ul><li>Scraper for your sites, with validation on every record</li><li>Crash-safe resume and polite rate limits</li><li>CSV, Excel or JSON, plus a change report between runs</li></ul>
+        <div class="ta"><span>Typical turnaround</span>2&ndash;5 days</div></div>
+      <div class="svc"><span class="ix">S2</span><h3>Excel and CSV cleanup, dashboards</h3>
+        <ul><li>Cleaned workbook with every change logged by cell</li><li>Doubtful values flagged for you, not guessed</li><li>Native Excel charts and a one-file HTML dashboard</li><li>Lead lists: email, phone and duplicate checks with a reason per row (<a href="case/lead-verify.html">lead-verify</a>)</li></ul>
+        <div class="ta"><span>Typical turnaround</span>1&ndash;3 days</div></div>
+      <div class="svc"><span class="ix">S3</span><h3>Document, PDF and invoice extraction</h3>
+        <ul><li>OCR plus a vision or language model into structured rows</li><li>Arithmetic and format checks on the output</li><li>Review page for the documents that need a person</li></ul>
+        <div class="ta"><span>Typical turnaround</span>1&ndash;2 weeks</div></div>
+      <div class="svc"><span class="ix">S4</span><h3>AI chatbots and RAG on your docs</h3>
+        <ul><li>Answers that cite the page they came from</li><li>Refuses when the documents do not say</li><li>Accuracy measured on your own test questions</li><li>Website chat widget with a one-line embed and lead capture (<a href="case/site-concierge.html">site-concierge</a>)</li></ul>
+        <div class="ta"><span>Typical turnaround</span>1&ndash;2 weeks</div></div>
+      <div class="svc"><span class="ix">S5</span><h3>AI agents and automation</h3>
+        <ul><li>Agent that does the routine work and asks when unsure</li><li>Retries that never double-write</li><li>n8n, Slack, Google Sheets, Shopify or your own API</li></ul>
+        <div class="ta"><span>Typical turnaround</span>1&ndash;3 weeks</div></div>
+      <div class="svc"><span class="ix">S6</span><h3>Computer vision and robotics prototypes</h3>
+        <ul><li>Fine-tune and evaluate a vision model on your images</li><li>Speed and cost measured on real hardware</li><li>Simulator demos and a written account of what failed</li></ul>
+        <div class="ta"><span>Typical turnaround</span>2&ndash;4 weeks</div></div>
+    </div>
+    <p class="fine">Turnarounds are typical for a first working version and depend on scope and how clean your inputs are. I quote after seeing a sample.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="label"><span class="n">03</span> How I work</p>
+    <div class="sec-head">
+      <h2>I measure before I claim, and I flag instead of guessing.</h2>
+      <p>This is the same habit that runs through every project above.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Start from your real files</h3><p>I ask for a small, honest sample, including the ugly rows. Scope and a first estimate come from that, not from a guess.</p></li>
+      <li><h3>Set the test first</h3><p>We agree what counts as correct, and I keep examples aside that I never tune on. Thresholds are chosen on one set and reported on another.</p></li>
+      <li><h3>Flag, don&rsquo;t guess</h3><p>Uncertain cases go to a review list with the reason attached. A confident wrong answer costs more than a slow right one.</p></li>
+      <li><h3>Hand over something you can run</h3><p>Code, a README with the run command, the test results, and a note on what did not work and where it will break.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="about" style="background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <p class="label"><span class="n">04</span> About</p>
+    <div class="about">
+      <div>
+        <div class="me">
+          <img src="assets/img/profile-photo.webp" width="100" height="100" alt="Portrait of Sisir Kausthubh" loading="lazy">
+          <div><strong>Sisir Kausthubh</strong><span>AI/ML + automation engineer</span></div>
+        </div>
+        <h2 style="margin-bottom:16px">I like work where the answer can be checked.</h2>
+        <p>I build with language and vision models, but the part I care about is the check around them: rules, thresholds, review queues and tests that tell you when the output can be trusted.</p>
+        <p>Most of my public repos report the numbers they were measured on, the commands that produced them, and a section on what went wrong. Older repos on my GitHub are coursework and research archives: Indic-language speech and text, reinforcement learning, computer vision.</p>
+      </div>
+      <ul class="facts">
+        <li><span>Models</span>Fine-tuning small vision-language models (LoRA), serving with vLLM, evaluating against published baselines</li>
+        <li><span>Pipelines</span>Python, LangGraph, FastAPI, SQLite, Playwright, n8n, MCP servers</li>
+        <li><span>Cloud</span>AWS Lambda and API Gateway with Terraform, alarms and a cost circuit breaker (docs-rag-assistant)</li>
+        <li><span>Hardware</span>Local results in the case studies were measured on one laptop GPU</li>
+        <li><span>Looking for</span>Freelance projects now, and full-time AI/ML or automation roles</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="dark" id="contact">
+  <div class="wrap">
+    <p class="label"><span class="n">05</span> Contact</p>
+    <div class="contact">
+      <div>
+        <h2>Send me a sample of the mess.</h2>
+        <p>Message me on Upwork with what you have, what you want out of it and when you need it. I reply with what is realistic and how I would measure it.</p>
+        <p style="margin-top:24px"><a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <ul class="links">
+        <li><a data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e"><span><strong>Upwork</strong><span class="d">Best for larger or ongoing projects</span></span><span class="u">upwork.com/freelancers/~01c7de034bef5d603e</span></a></li>
+        <li><a data-link="freelancer" href="https://www.freelancer.com/u/Sisirkausthubh99"><span><strong>Freelancer</strong><span class="d">Profile</span></span><span class="u">freelancer.com/u/Sisirkausthubh99</span></a></li>
+        <li><a data-link="fiverr" href="#contact"><span><strong>Fiverr</strong><span class="d">Fixed-scope gigs</span></span><span class="u">fiverr.com/sisir</span></a></li>
+        <li><a data-link="github" href="https://github.com/captof-omuamua"><span><strong>GitHub</strong><span class="d">All the code and READMEs</span></span><span class="u">github.com/captof-omuamua</span></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh</span><span>Static site, no trackers. Numbers come from each project&rsquo;s README.</span></div></footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

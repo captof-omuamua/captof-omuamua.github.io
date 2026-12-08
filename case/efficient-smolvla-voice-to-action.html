@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Faster robot policy, plus a voice-to-action pipeline · Sisir Kausthubh</title>
+<meta name="description" content="Two LeRobot settings and one small patch make each SmolVLA decision 7.7x faster at the same task success. Then a spoken command drives the simulated robot.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Robotics prototype</p>
+      <h1>Faster robot policy, plus a voice-to-action pipeline</h1>
+      <p class="sub">Two LeRobot settings and one small patch make each SmolVLA decision 7.7x faster at the same task success. Then a spoken command drives the simulated robot.</p>
+      <ul class="stack" aria-label="Stack"><li>SmolVLA / LeRobot</li><li>LIBERO simulator</li><li>torch.compile</li><li>Whisper large-v3-turbo</li><li>Qwen3.5-4B router</li><li>Python</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>A vision-language-action policy takes about 111 ms per decision on a laptop GPU, which is slow for closed-loop control. And a robot you can only drive from code is hard to demo or use.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Speed.</strong> Nothing retrained. Three changes: <code>compile_model=True</code> (an existing LeRobot setting), <code>num_steps=1</code> (one denoising step instead of 10, also existing), and batching both camera images through the vision encoder in one call (my small patch, adapted from a pattern in a merged LeRobot PR).</p><p><strong>Voice.</strong> A recorded line is trimmed and transcribed by Whisper, mapped by word rules and then a language model to one of 10 LIBERO-Goal commands, a stop, a continue, or a refusal, and carried out by the tuned policy. A sentence with "then" becomes two commands.</p><p>The pass rules for the voice demo were written before the runs, with every amendment dated in the repo.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>400 closed-loop LIBERO episodes (4 suites x 10 tasks x 10 episodes), batch 1</caption><thead><tr><th scope='col'>Measure</th><th scope='col'>Original</th><th scope='col'>Tuned</th><th scope='col'>Change</th></tr></thead><tbody><tr><td>Median time per decision</td><td class="n">111.0 ms</td><td class="n">14.4 ms</td><td class="n">7.70x faster</td></tr><tr><td>GPU energy per decision</td><td class="n">11.00 J</td><td class="n">1.44 J</td><td class="n">7.64x less</td></tr><tr><td>LIBERO task success</td><td class="n">82.00% (328/400)</td><td class="n">82.00% (328/400)</td><td class="n">+0.00 pts</td></tr><tr><td>First-call startup</td><td class="n">0.48 s</td><td class="n">152-161 s cold, 6.5 s warm</td><td class="n">slower to start</td></tr></tbody></table></div><dl class="results"><div><dt>7.70x</dt><dd>faster median decision; 99th percentile 8.75x faster.</dd></div><div><dt>7.64x</dt><dd>less GPU energy per decision (idle power included); a repeat session gave 7.60x and 7.42x.</dd></div><div><dt>82.0%</dt><dd>task success before and after, 95% interval -3.3 to +3.3 points.</dd></div><div><dt>11 / 12</dt><dd>voice runs where the robot did the task (4 command lines x 3 layouts); 5 of 5 lines routed correctly.</dd></div></dl><div class="prose"><ul><li>The trade-off is startup: the first start compiles for about 2.5 minutes; later starts that reuse the compile cache take 6.5 seconds.</li><li>The 1-step setting was only shown to keep accuracy on LIBERO. The code as measured also contained a LeRobot PR by another author; a check without it ran at 15.4 ms against 13.8-14.5 ms for the measured code.</li><li>Voice demos are my own recorded voice in the simulator, not a real robot. A misheard word (bowl heard as ball) is refused rather than acted on.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/smolvla-meters.webp" width="1600" height="900" loading="lazy" alt="Side-by-side frames of the original and tuned policy with think-time and energy counters."></div><figcaption>Same episode, original and tuned, with measured time and energy per decision.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/smolvla-voice.webp" width="1280" height="720" loading="lazy" alt="Frame from the voice-to-action demo in the LIBERO simulator."></div><figcaption>Voice to action in the simulator.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/efficient-smolvla-voice-to-action" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="visual-product-tagging.html"><small>Previous</small><strong>A 4B vision model that tags product attributes close to GPT-4V</strong></a>
+      <a href="document-extraction-pipeline.html"><small>Next</small><strong>Receipts and GST invoices to checked spreadsheet rows</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Prototyping a vision or robotics idea and want it measured honestly?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

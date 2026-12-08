@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Receipts and GST invoices to checked spreadsheet rows · Sisir Kausthubh</title>
+<meta name="description" content="A fine-tuned 4B vision model reads the page, business rules check the result, and only certain documents skip a person.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Document extraction</p>
+      <h1>Receipts and GST invoices to checked spreadsheet rows</h1>
+      <p class="sub">A fine-tuned 4B vision model reads the page, business rules check the result, and only certain documents skip a person.</p>
+      <ul class="stack" aria-label="Stack"><li>Qwen3.5-4B (LoRA)</li><li>vLLM, FP8</li><li>LangGraph</li><li>FastAPI</li><li>SQLite checkpoints</li><li>n8n</li><li>MCP server</li><li>Python 3.12</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Invoices and receipts arrive as scans and PDFs. Typing them into a spreadsheet is slow, and a misread GSTIN or a wrong total is expensive when nobody notices it.</p><p>The goal: extract the fields, prove they are right where possible, and put a person only in front of the documents that need one.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Extract.</strong> Page images go to a fine-tuned Qwen3.5-4B that answers in schema-constrained JSON. Each field gets a confidence from the token probabilities.</p><p><strong>Check.</strong> Receipts: item lines add up to the subtotal, subtotal to total. GST invoices: GSTIN checksum, quantity x rate, CGST+SGST versus IGST, tax amounts, grand total. With a purchase order and goods-received note: PO number, billed price versus PO price, billed versus received quantity.</p><p><strong>Route.</strong> A document goes straight through only if every field clears the confidence cut-off and every rule passes. Otherwise the thread pauses on a review page showing the failing rules.</p><p><strong>Export safely.</strong> Exports are keyed by a hash of the pages, document type and schema version, so a re-run or replayed approval writes once.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><dl class="results"><div><dt>84.0</dt><dd>field F1 on the CORD receipt test set. Donut re-run on the same scorer: 83.3 (84.1 in its paper).</dd></div><div><dt>84% / 91%</dt><dd>GST invoices fully correct on seen / never-seen layouts. Every remaining error is a misread GSTIN.</dd></div><div><dt>76 / 76</dt><dd>planted problems stopped (wrong totals, tax errors, short deliveries, prices above PO), with 0 false alarms on correct invoices.</dd></div><div><dt>2.3</dt><dd>pages per second with FP8 weights on an RTX 5090 laptop GPU (1.7 with bf16); about INR 6.8 per 1,000 pages.</dd></div><div><dt>77.3%</dt><dd>of receipt line items fully right, against 66.5% for Donut.</dd></div><div><dt>0</dt><dd>wrong invoices slipping past on the 84-91% that go straight through.</dd></div></dl><div class="prose"><ul><li>Measured on held-out test sets; every threshold was chosen on separate dev data.</li><li>Not state of the art on receipts: STNet reports 88.1. Receipts are the honest weak spot: no confidence cut-off reached 98% field accuracy on dev, so every receipt goes to a reviewer, pre-filled.</li><li>CORD's test set is 100 receipts. The GST invoices are synthetic (no public labelled set exists), so read those numbers as an upper bound and the seen-versus-unseen comparison as the signal.</li><li>Failures found along the way, such as a schema key order that broke the model's JSON and an answer limit that cut off two-page invoices, are written up in the repo's dev log.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot crop"><div class="frame"><img src="../assets/img/doc-extraction-review.webp" width="1220" height="1000" loading="lazy" alt="Review page for one invoice. The seller GSTIN fails its checksum and is highlighted next to the scanned page."></div><figcaption>One document in the review page: a misread GSTIN caught by the checksum.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/doc-extraction-results.webp" width="1600" height="560" loading="lazy" alt="Chart comparing field F1 and fully-correct rates against published numbers."></div><figcaption>Results next to published baselines.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/document-extraction-pipeline" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="efficient-smolvla-voice-to-action.html"><small>Previous</small><strong>Faster robot policy, plus a voice-to-action pipeline</strong></a>
+      <a href="sheet-doctor.html"><small>Next</small><strong>Sheet Doctor: messy workbook in, clean workbook and dashboard out</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Need invoices, receipts or forms turned into clean rows?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

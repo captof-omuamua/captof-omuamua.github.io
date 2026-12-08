@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A 4B vision model that tags product attributes close to GPT-4V · Sisir Kausthubh</title>
+<meta name="description" content="Fine-tuned in 48 minutes on one laptop GPU, with a confidence score so uncertain answers go to a person.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Computer vision</p>
+      <h1>A 4B vision model that tags product attributes close to GPT-4V</h1>
+      <p class="sub">Fine-tuned in 48 minutes on one laptop GPU, with a confidence score so uncertain answers go to a person.</p>
+      <ul class="stack" aria-label="Stack"><li>Qwen3.5-4B (LoRA)</li><li>vLLM</li><li>ImplicitAVE benchmark</li><li>Python</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Search filters need attributes like sleeve style or boot type. The value is rarely in the title and has to be inferred from the photo, which needs a vision model. Paid APIs add cost and send your images elsewhere.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p>LoRA fine-tune of a 4-billion-parameter vision-language model on the benchmark's training data, served with vLLM.</p><p>Each answer carries the model's probability for the value it chose. The cut-off for each accuracy target was chosen on separate validation questions, then applied unchanged to the test set.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>ImplicitAVE test set, 1,610 hand-checked questions, accuracy %</caption><thead><tr><th scope='col'>Setup</th><th scope='col'>Clothing</th><th scope='col'>All</th><th scope='col'>INR / 1,000</th></tr></thead><tbody><tr class="hl"><td>Qwen3.5-4B, fine-tuned (this project)</td><td class="n">88.0</td><td class="n">85.3</td><td class="n">0.67</td></tr><tr><td>GPT-4V (paper)</td><td class="n">77.4</td><td class="n">86.8</td><td class="n">paid API</td></tr><tr><td>Gemma 4 26B-A4B, zero-shot</td><td class="n">82.7</td><td class="n">82.2</td><td class="n">2.75</td></tr><tr><td>Best fine-tuned model in the paper (LAVIN)</td><td class="n">65.9</td><td class="n">67.8</td><td class="n">-</td></tr></tbody></table></div><dl class="results"><div><dt>85.3%</dt><dd>overall, 1.4 points below GPT-4V and 17.5 points above the best fine-tuned model in the benchmark paper.</dd></div><div><dt>79%</dt><dd>of products auto-accepted at 94.6% accuracy (target 95%); the other 21% flagged for review.</dd></div><div><dt>48 min</dt><dd>LoRA fine-tune, 9.7 GB peak GPU memory; serves 24 questions per second with vLLM.</dd></div><div><dt>INR 0.67</dt><dd>per 1,000 products, against INR 2.75 for a 26B model that scores 82.2.</dd></div></dl><div class="prose"><ul><li>What did not work: sending hard cases to the bigger model. With the cut-off chosen on validation, the cascade scored 85.3%, no better than the fine-tuned small model alone, and cost more (INR 0.99 versus 0.67 per 1,000).</li><li>Ahead of GPT-4V in 2 of 5 domains (Clothing and Jewelry and accessories); behind in the others. Comparison rows are the results reported in the benchmark paper.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots one"><figure class="shot full"><div class="frame"><img src="../assets/img/tagging-review.webp" width="960" height="570" loading="lazy" alt="Line chart of accuracy of auto-accepted products against the share auto-accepted, with a dashed 95 percent target line."></div><figcaption>Accuracy of auto-accepted answers as the cut-off moves; the rest go to a person.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/visual-product-tagging" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="catalog-automation-agent.html"><small>Previous</small><strong>An agent that tags products from photos and asks a person when unsure</strong></a>
+      <a href="efficient-smolvla-voice-to-action.html"><small>Next</small><strong>Faster robot policy, plus a voice-to-action pipeline</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Have a product catalogue or image set that needs labels?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
