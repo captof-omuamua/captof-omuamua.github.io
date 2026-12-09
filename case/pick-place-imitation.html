@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Teaching a robot arm to pick and place from 300 demonstrations · Sisir Kausthubh</title>
+<meta name="description" content="A Franka Panda in MuJoCo, a scripted expert and two learned policies, tested on the same 100 seeded episodes with robustness checks and latency on a laptop GPU.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Robotics prototype</p>
+      <h1>Teaching a robot arm to pick and place from 300 demonstrations</h1>
+      <p class="sub">A Franka Panda in MuJoCo, a scripted expert and two learned policies, tested on the same 100 seeded episodes with robustness checks and latency on a laptop GPU.</p>
+      <ul class="stack" aria-label="Stack"><li>MuJoCo + Menagerie</li><li>PyTorch</li><li>Diffusion policy (DDIM)</li><li>Behaviour cloning (MLP)</li><li>Differential IK (my own)</li><li>HDF5 dataset</li><li>uv, pytest</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Teaching a robot by demonstration is quick to demo and hard to trust. A policy that succeeds on the training layout can fall apart when objects move or sensors are noisy, and without the same seeded test for every policy there is no honest way to choose between them.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Scene and controller.</strong> A Panda arm, a bin and three coloured cubes at random poses, built in code. The arm is driven by a damped-least-squares inverse-kinematics controller I wrote, taking end-effector moves plus a gripper command at 20 Hz: the action space most pick-and-place robot datasets use.</p><p><strong>Demonstrations.</strong> A scripted expert that knows the true object positions collected 300 demonstrations, 300 of them successful, each with an instruction such as "put the red cube in the bin" and camera images for later vision-language-action work. Noise was added to the executed actions while the clean action was recorded, so the data also shows how to recover from mistakes.</p><p><strong>Policies.</strong> An MLP behaviour-cloning policy and a diffusion policy, both predicting short chunks of future actions.</p><p><strong>Evaluation.</strong> 100 seeded episodes per cell, the same seeds for every policy: nominal, 1 cm and 3 cm position noise, unseen cube positions, and added clutter.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Success rate over 100 held-out seeded episodes per cell</caption><thead><tr><th scope='col'>Policy</th><th scope='col'>Nominal</th><th scope='col'>Noise 1 cm</th><th scope='col'>Noise 3 cm</th><th scope='col'>Unseen positions</th><th scope='col'>Clutter</th></tr></thead><tbody><tr><td>Scripted expert (true positions)</td><td class="n">100%</td><td class="n">n/a</td><td class="n">n/a</td><td class="n">96%</td><td class="n">100%</td></tr><tr><td>MLP behaviour cloning</td><td class="n">94%</td><td class="n">96%</td><td class="n">28%</td><td class="n">68%</td><td class="n">94%</td></tr><tr class="hl"><td>Diffusion policy</td><td class="n">100%</td><td class="n">100%</td><td class="n">64%</td><td class="n">95%</td><td class="n">100%</td></tr></tbody></table></div><dl class="results"><div><dt>100%</dt><dd>success for the diffusion policy on 100 held-out episodes; 95% on unseen cube positions, where even the expert reaches 96%.</dd></div><div><dt>68% vs 95%</dt><dd>behaviour cloning versus diffusion on unseen positions: the real generalisation gap.</dd></div><div><dt>18.6 ms</dt><dd>diffusion inference per executed action (149 ms per 8-action chunk) on an RTX 3060 Laptop; behaviour cloning needs 0.30 ms.</dd></div><div><dt>73 vs 2.3 min</dt><dd>training time, diffusion versus behaviour cloning, for +6 points nominal and much better robustness.</dd></div></dl><div class="prose"><ul><li>Plain behaviour cloning on the raw state reached only 33% (10% with noise augmentation): it held the cube without lifting it toward the bin. Seven end-effector-relative input features fixed it, giving 94%.</li><li>With 100 episodes, a gap of a few points (94% versus 96%) is not significant; 94% versus 100%, 28% versus 64% and 68% versus 95% are.</li><li>Both policies collapse at 3 cm of position noise (the cube is 4 cm wide). They read true object positions from the simulator, not from a camera.</li><li>The image-based policy (ResNet-18) is coded and tested but was not trained, because the time budget ran out, so no number is reported for it. One training seed per policy; simulation only.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/ppi-hero.webp" width="960" height="720" loading="lazy" alt="Simulated Franka Panda arm gripping a blue cube next to an orange bin, with red and green cubes on the table and the instruction to drop the blue cube in the bin."></div><figcaption>The diffusion policy on a held-out episode, carrying the blue cube to the bin.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/ppi-robustness.webp" width="1425" height="600" loading="lazy" alt="Bar chart of success rate for the scripted expert, behaviour cloning and diffusion policy under nominal, noise, unseen-position and clutter conditions."></div><figcaption>Success over 100 held-out episodes per condition, with 95% intervals.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/pick-place-imitation" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="llm-eval-studio.html"><small>Previous</small><strong>llm-eval-studio: measure prompts and models before you ship them</strong></a>
+      <a href="quadruped-rl.html"><small>Next</small><strong>A four-legged robot learns to walk on command, with PPO written from scratch</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Prototyping a robot-learning idea and want it measured honestly?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

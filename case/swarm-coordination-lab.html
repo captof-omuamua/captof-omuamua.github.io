@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Coordinating a robot swarm: formations, coverage and search · Sisir Kausthubh</title>
+<meta name="description" content="A from-scratch multi-robot simulator with seeded benchmarks, packet loss and robot failures, plus the same controller running on physics-simulated robots in MuJoCo.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Multi-robot systems</p>
+      <h1>Coordinating a robot swarm: formations, coverage and search</h1>
+      <p class="sub">A from-scratch multi-robot simulator with seeded benchmarks, packet loss and robot failures, plus the same controller running on physics-simulated robots in MuJoCo.</p>
+      <ul class="stack" aria-label="Stack"><li>Python 3.12 + NumPy</li><li>Control barrier functions</li><li>Consensus control</li><li>Voronoi coverage (Lloyd)</li><li>Frontier exploration</li><li>MuJoCo</li><li>pytest (33 tests)</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Teams of robots (drones, farm vehicles, warehouse fleets) have to hold a shape without colliding, spread over an area and find things together, while messages get lost and robots fail. Each behaviour has textbook methods; what matters in practice is how they compare under the same failures.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Formations.</strong> Each robot uses only its neighbours' positions to agree on the shape (consensus control). A control barrier function changes its velocity as little as possible to keep a 0.5 m safety distance, using on-board range sensing so lost messages cannot weaken it.</p><p><strong>Coverage.</strong> Robots spread over an area weighted by two hotspots using Lloyd's algorithm on Voronoi cells, then re-partition when two of them fail.</p><p><strong>Search.</strong> Six robots look for five hidden targets in a 40 x 40 m world with obstacles. Three strategies run on the same worlds: random walk, a lawnmower sweep with one strip per robot, and frontier exploration with maps shared over a range-limited radio.</p><p><strong>Benchmarks.</strong> Every scenario runs over fixed seeds with packet loss and failure injection, and the same seed gives bit-identical runs. The formation controller also drives eight two-wheeled robots in MuJoCo physics.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Search: time to find all 5 targets with 6 robots over 30 seeded worlds (mean and std; a run that times out counts as 400 s)</caption><thead><tr><th scope='col'>Strategy</th><th scope='col'>All robots working</th><th scope='col'>3 of 6 fail at 60 s</th></tr></thead><tbody><tr><td>Random walk</td><td class="n">146.6 ± 71.1 s (29/30 done)</td><td class="n">213.7 ± 118.2 s (25/30)</td></tr><tr><td>Lawnmower sweep</td><td class="n">55.9 ± 15.5 s (30/30)</td><td class="n">165.0 ± 166.4 s (20/30)</td></tr><tr><td>Frontier, shared map</td><td class="n">91.8 ± 10.3 s (30/30)</td><td class="n">113.6 ± 19.4 s (30/30)</td></tr></tbody></table></div><dl class="results"><div><dt>0.580 m</dt><dd>closest approach between any two robots over 120 formation runs with up to 30% packet loss (safety radius 0.5 m).</dd></div><div><dt>63%</dt><dd>lower coverage cost with Lloyd's algorithm than random placement, and 22% lower than a static grid.</dd></div><div><dt>30 / 30</dt><dd>searches finished by frontier exploration with 3 of 6 robots failed, against 20 / 30 for the lawnmower sweep.</dd></div><div><dt>33</dt><dd>tests, including bit-identical reruns from the same seed.</dd></div></dl><div class="prose"><ul><li>When nothing fails, the simple lawnmower sweep beats frontier exploration (55.9 s against 91.8 s). Frontier only wins when robots die, because a dead robot's strip is never searched. The frontier policy was not tuned.</li><li>With 20 robots the V formation converged within 40 s in only 5 of 10 runs. Packet loss barely slowed formations, which reflects the hold-last-value design, not proof against bursty loss or delay.</li><li>The collision-avoidance guarantee holds in theory for idealised robots; here it is checked across seeds with a 0.08 m margin. Some parts are centralised (slot assignment, Voronoi partition), and the search sensor has no noise or occlusion.</li><li>The MuJoCo robots are simple boxes on two wheels, and their formation had not fully converged by the end of the 30 s demo. Run on Windows 11 only; Linux is untested.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/swarm-coverage.webp" width="1344" height="672" loading="lazy" alt="Twelve robots spread over Voronoi cells around two hotspots, next to a chart of coverage cost falling below the static grid baseline."></div><figcaption>Lloyd coverage: Voronoi cells around two hotspots, and the cost falling below the grid baseline.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/swarm-formation.webp" width="1008" height="756" loading="lazy" alt="Twelve robots holding a V formation, joined by their communication links."></div><figcaption>Twelve robots in a V formation, using only neighbour information.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/swarm-search.webp" width="1600" height="427" loading="lazy" alt="Three charts: search time by strategy, search time as radio range shrinks, and search time as robots fail."></div><figcaption>Search over 30 seeds: by strategy, by radio range and under robot failures.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/swarm-coordination-lab" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="quadruped-rl.html"><small>Previous</small><strong>A four-legged robot learns to walk on command, with PPO written from scratch</strong></a>
+      <a href="document-extraction-pipeline.html"><small>Next</small><strong>Receipts and GST invoices to checked spreadsheet rows</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Need multi-robot or control algorithms prototyped and benchmarked?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

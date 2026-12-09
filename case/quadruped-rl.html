@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A four-legged robot learns to walk on command, with PPO written from scratch · Sisir Kausthubh</title>
+<meta name="description" content="A Unitree Go1 in MuJoCo follows a joystick-style speed and turn command. The PPO trainer is my own, and the results include where the policy still falls over.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Robotics prototype</p>
+      <h1>A four-legged robot learns to walk on command, with PPO written from scratch</h1>
+      <p class="sub">A Unitree Go1 in MuJoCo follows a joystick-style speed and turn command. The PPO trainer is my own, and the results include where the policy still falls over.</p>
+      <ul class="stack" aria-label="Stack"><li>MuJoCo + Menagerie Go1</li><li>PyTorch</li><li>PPO (my own implementation)</li><li>Asymmetric actor-critic</li><li>Domain randomisation</li><li>Multiprocess CPU rollouts</li><li>uv, pytest</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Legged robots are usually trained with large frameworks that hide the details. The aim here was a small, readable trainer that gets a quadruped walking on a laptop CPU, and an honest test of what the resulting policy can and cannot handle.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Task.</strong> The robot gets a command (forward, sideways and turning speed) and must follow it. It is controlled at 50 Hz through joint-position offsets around the standing pose, tracked by a torque-limited PD controller.</p><p><strong>Training.</strong> PPO with an asymmetric actor-critic: the policy sees only noisy on-board readings, while the critic also sees privileged simulator state. Friction, mass, controller gains and random pushes are randomised during training.</p><p><strong>Engineering.</strong> Rollouts run in parallel worker processes on the CPU, about 2,500 environment steps per second during training, which beat the GPU for this small network. All task, observation and reward definitions live in one module, ready to port to a GPU simulator.</p><p><strong>Evaluation.</strong> 50 seeded 10-second episodes per scenario, plus robustness tests on floor friction and pushes.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>50 seeded 10-second episodes per scenario; tracking error is RMSE</caption><thead><tr><th scope='col'>Command</th><th scope='col'>Speed error (m/s)</th><th scope='col'>Turn error (rad/s)</th><th scope='col'>Falls</th></tr></thead><tbody><tr><td>Stand still</td><td class="n">0.005</td><td class="n">0.009</td><td class="n">0%</td></tr><tr><td>Forward 0.5 m/s</td><td class="n">0.037</td><td class="n">0.033</td><td class="n">0%</td></tr><tr><td>Forward 1.0 m/s</td><td class="n">0.075</td><td class="n">0.064</td><td class="n">0%</td></tr><tr><td>Backward 0.4 m/s</td><td class="n">0.058</td><td class="n">0.049</td><td class="n">0%</td></tr><tr><td>Sideways 0.3 m/s</td><td class="n">0.117</td><td class="n">0.044</td><td class="n">0%</td></tr><tr><td>Turn 1.0 rad/s</td><td class="n">0.014</td><td class="n">0.047</td><td class="n">0%</td></tr><tr><td>Arc: 0.5 m/s while turning 0.5 rad/s</td><td class="n">0.055</td><td class="n">0.031</td><td class="n">0%</td></tr></tbody></table></div><dl class="results"><div><dt>0%</dt><dd>falls in all seven command scenarios, 50 episodes each.</dd></div><div><dt>0.075 m/s</dt><dd>speed-tracking error at a 1.0 m/s forward command.</dd></div><div><dt>2%</dt><dd>falls under the full training randomisation with sensor noise and pushes; 0% on floors more slippery than any seen in training.</dd></div><div><dt>7,671</dt><dd>environment steps per second with 64 environments on 8 CPU workers.</dd></div></dl><div class="prose"><ul><li>Training was cut off at about 3.8 million steps (about 25 minutes) by a process restart, not by convergence; the plan was 150 minutes. Every number here is for a partially trained policy.</li><li>It fails on floors grippier than the training range: at friction 1.6 and 2.0 it falls in every episode, within about 1.7 seconds.</li><li>Large pushes knock it over: 60% falls with 1.0 m/s pushes every 2 seconds and 98% with 1.5 m/s. With 0.5 m/s pushes, 0%.</li><li>Simulation only. The GPU training path crashed with a CUDA error on the development laptop, so training ran on the CPU.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/qrl-walk.webp" width="800" height="544" loading="lazy" alt="Simulated Unitree Go1 quadruped walking on a checkered floor, with the commanded and measured velocity shown above it."></div><figcaption>Walking at a 0.8 m/s command; the overlay shows the measured speed.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/qrl-eval.webp" width="1600" height="492" loading="lazy" alt="Two bar charts: velocity-tracking error per command scenario, and fall rate under friction changes and pushes."></div><figcaption>Tracking error per scenario (left) and falls under friction changes and pushes (right).</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/quadruped-rl" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="pick-place-imitation.html"><small>Previous</small><strong>Teaching a robot arm to pick and place from 300 demonstrations</strong></a>
+      <a href="swarm-coordination-lab.html"><small>Next</small><strong>Coordinating a robot swarm: formations, coverage and search</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Need a robot controller trained and tested in simulation?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

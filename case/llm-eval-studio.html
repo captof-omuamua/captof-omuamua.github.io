@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>llm-eval-studio: measure prompts and models before you ship them · Sisir Kausthubh</title>
+<meta name="description" content="Run a prompt x model grid over a dataset, score every answer, open the trace of any item, and diff two runs to see exactly which items regressed.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / LLM evaluation</p>
+      <h1>llm-eval-studio: measure prompts and models before you ship them</h1>
+      <p class="sub">Run a prompt x model grid over a dataset, score every answer, open the trace of any item, and diff two runs to see exactly which items regressed.</p>
+      <ul class="stack" aria-label="Stack"><li>Python 3.12, FastAPI</li><li>SQLAlchemy 2 + SQLite</li><li>llama.cpp llama-server (GGUF)</li><li>OpenAI, Anthropic, any OpenAI-compatible API</li><li>Next.js + TypeScript + Tailwind</li><li>NVML energy sampling</li><li>pytest, Vitest, Playwright</li><li>GitHub Actions</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>A prompt change or a model swap is usually judged by eyeballing a few answers. A change that fixes three examples can quietly break thirty others, and nobody knows what each answer costs in time, money or GPU energy.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Run.</strong> Pick a dataset, a prompt version and a model. Items run concurrently, with retries and live progress. Local GGUF models are started and stopped through llama-server, one at a time to fit a 6 GB GPU. API models switch on when their key is set, and mock models let the whole app run without a GPU.</p><p><strong>Score.</strong> Deterministic scorers (exact and numeric match, contains, regex, JSON validity, per-field JSON match, label match) plus an optional LLM judge. When both run, the run reports how often the judge agrees with the deterministic check, with Cohen's kappa.</p><p><strong>Inspect.</strong> Every result keeps the messages sent, the raw request and response, latency, time to first token and the judge's reasoning, one click from the results table.</p><p><strong>Compare.</strong> Two runs on the same dataset side by side: pass-rate and latency deltas, and items grouped as improved, regressed, still passing or still failing, regressions first. Local runs also report GPU energy in Wh, sampled through NVML.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Prompt v1 versus v2, pass rate on the full dataset (local GGUF models, temperature 0, RTX 3060 Laptop)</caption><thead><tr><th scope='col'>Dataset and prompt change</th><th scope='col'>Qwen2.5 1.5B</th><th scope='col'>Gemma 3 1B</th><th scope='col'>Qwen3 1.7B</th></tr></thead><tbody><tr><td>GSM8K (100): direct answer to step by step</td><td class="n">13.0% to 47.0%</td><td class="n">5.0% to 49.0%</td><td class="n">77.0% to 74.0%</td></tr><tr><td>Banking77 (80): zero-shot to few-shot</td><td class="n">82.5% to 92.5%</td><td class="n">50.0% to 68.8%</td><td class="n">83.8% to 92.5%</td></tr><tr><td>GST invoices (50): plain to schema + rules</td><td class="n">2.0% to 88.0%</td><td class="n">2.0% to 4.0%</td><td class="n">0.0% to 50.0%</td></tr></tbody></table></div><dl class="results"><div><dt>2% to 88%</dt><dd>of GST invoices with every field right for Qwen2.5 1.5B, from adding a schema and rules to the prompt.</dd></div><div><dt>82.5% to 92.5%</dt><dd>on Banking77 intents for the same model, from zero-shot to few-shot.</dd></div><div><dt>98-99%</dt><dd>agreement between the LLM judge (Qwen3 4B) and exact numeric checking on GSM8K, Cohen's kappa 0.95-0.97.</dd></div><div><dt>3</dt><dd>test layers in CI: pytest for the backend, Vitest for the UI, Playwright end to end against mock models.</dd></div></dl><div class="prose"><ul><li>Prompt v2 is not always better: step-by-step lowered Qwen3 1.7B on GSM8K from 77% to 74%, and Gemma 3 1B barely moved on invoices (2% to 4%). That is why it measures per model.</li><li>Llama 3.2 3B failed to run in this benchmark batch, as did one judge re-run. They are marked failed in the results table, not left out.</li><li>Latency includes queueing (4 concurrent requests on one llama-server). Energy is whole-GPU board power, so it includes anything else using the GPU at the time.</li><li>The GST invoices are synthetic, from a seeded script; GSM8K (MIT) and Banking77 (CC-BY-4.0) are public test sets. API models were not part of this benchmark run. Screenshots of the web UI are not published yet; the chart below is drawn from the benchmark results file.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots one"><figure class="shot full"><div class="frame"><img src="../assets/img/llm-eval-prompts.webp" width="1600" height="600" loading="lazy" alt="Three grouped bar charts of pass rate for prompt version 1 and version 2 on GSM8K, Banking77 and GST invoices, for three small local models."></div><figcaption>Prompt v1 versus v2 for three small local models, from the repo's benchmark results.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/llm-eval-studio" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="efficient-smolvla-voice-to-action.html"><small>Previous</small><strong>Faster robot policy, plus a voice-to-action pipeline</strong></a>
+      <a href="pick-place-imitation.html"><small>Next</small><strong>Teaching a robot arm to pick and place from 300 demonstrations</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Changing a prompt or a model and want to know what it breaks?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

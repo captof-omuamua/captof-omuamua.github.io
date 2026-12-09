@@ -76,7 +76,7 @@
   <div class="wrap">
     <p class="label"><span class="n">01</span> Selected work</p>
     <div class="sec-head">
-      <h2>Ten public projects. Each has code, a README and the numbers behind it.</h2>
+      <h2>Fourteen public projects. Each has code, a README and the numbers behind it.</h2>
       <p>I report results on held-out data, name the weak spots, and say when something did not work. Open any case study for the problem, approach, measurements and stack.</p>
     </div>
 
@@ -189,6 +189,50 @@
           <a class="more" href="case/efficient-smolvla-voice-to-action.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/efficient-smolvla-voice-to-action" target="_blank" rel="noopener">GitHub</a>
         </div>
         <figure class="shot wide"><div class="frame"><img src="assets/img/smolvla-meters.webp" width="1600" height="900" loading="lazy" alt="Side-by-side frames of the original and tuned robot policy with think-time and energy counters."></div><figcaption>Same episode, original and tuned, with measured time and energy per decision.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">11 &middot; LLM evaluation</span>
+          <h3><a href="case/llm-eval-studio.html">llm-eval-studio: measure prompts and models before you ship them</a></h3>
+          <p>Runs a prompt x model grid over a dataset, scores every answer with exact checks or an LLM judge, keeps the full trace of each item and diffs two runs to show what regressed. Local GGUF models on the GPU, API models by key.</p>
+          <ul class="chips"><li><b>2% &rarr; 88%</b> invoices fully right, prompt v1 &rarr; v2</li><li><b>98&ndash;99%</b> judge agreement</li><li><b>3</b> test layers in CI</li></ul>
+          <a class="more" href="case/llm-eval-studio.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/llm-eval-studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/llm-eval-prompts.webp" width="1600" height="600" loading="lazy" alt="Grouped bar charts of pass rate for prompt version 1 and version 2 on three datasets, for three small local models."></div><figcaption>Prompt v1 versus v2 for three small local models. A better prompt is not better for every model.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">12 &middot; Robotics prototype</span>
+          <h3><a href="case/pick-place-imitation.html">Teaching a robot arm to pick and place from 300 demonstrations</a></h3>
+          <p>A Franka Panda in MuJoCo learns pick-and-place from scripted demonstrations. Behaviour cloning and a diffusion policy are tested on the same 100 seeded episodes, with sensor noise, unseen positions and clutter.</p>
+          <ul class="chips"><li><b>100%</b> diffusion policy, nominal</li><li><b>95%</b> vs <b>68%</b> on unseen positions</li><li><b>18.6 ms</b> per action</li></ul>
+          <a class="more" href="case/pick-place-imitation.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/pick-place-imitation" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/ppi-hero.webp" width="960" height="720" loading="lazy" alt="Simulated Franka Panda arm gripping a blue cube next to an orange bin, with red and green cubes on the table."></div><figcaption>The diffusion policy on a held-out episode.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">13 &middot; Robotics prototype</span>
+          <h3><a href="case/quadruped-rl.html">A four-legged robot learns to walk on command, with PPO written from scratch</a></h3>
+          <p>A Unitree Go1 learns to follow speed and turn commands with my own PPO trainer, on a laptop CPU. The results include the floors and pushes that still knock it over.</p>
+          <ul class="chips"><li><b>0%</b> falls in 7 command scenarios</li><li><b>0.075 m/s</b> error at 1 m/s</li><li><b>7,671</b> sim steps/s on CPU</li></ul>
+          <a class="more" href="case/quadruped-rl.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/quadruped-rl" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot"><div class="frame"><img src="assets/img/qrl-walk.webp" width="800" height="544" loading="lazy" alt="Simulated Unitree Go1 quadruped walking on a checkered floor, with the commanded and measured velocity shown above it."></div><figcaption>Walking at a 0.8 m/s command; the overlay shows the measured speed.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">14 &middot; Multi-robot systems</span>
+          <h3><a href="case/swarm-coordination-lab.html">Coordinating a robot swarm: formations, coverage and search</a></h3>
+          <p>A from-scratch simulator for robot teams: formations with collision avoidance, spreading over an area, and cooperative search, benchmarked over fixed seeds with packet loss and robot failures.</p>
+          <ul class="chips"><li><b>0.580 m</b> closest approach, 0.5 m limit</li><li><b>63%</b> lower coverage cost than random</li><li><b>30 / 30</b> searches done with half the team down</li></ul>
+          <a class="more" href="case/swarm-coordination-lab.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/swarm-coordination-lab" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/swarm-coverage.webp" width="1344" height="672" loading="lazy" alt="Twelve robots spread over Voronoi cells around two hotspots, next to a chart of coverage cost falling below the static grid baseline."></div><figcaption>Coverage: Voronoi cells around two hotspots, and the cost falling below the grid baseline.</figcaption></figure>
       </article>
     </div>
     <p class="soon"><b>Coming soon:</b> a voice receptionist for small businesses. Not public yet, so no numbers here.</p>
