@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>An AI agent that sorts sales replies and keeps HubSpot current · Sisir Kausthubh</title>
+<meta name="description" content="Every reply to your outbound email is classified, logged in the CRM and answered as a draft within minutes. Nothing is sent automatically: a person reads each draft and presses send.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / AI agents and automation</p>
+      <h1>An AI agent that sorts sales replies and keeps HubSpot current</h1>
+      <p class="sub">Every reply to your outbound email is classified, logged in the CRM and answered as a draft within minutes. Nothing is sent automatically: a person reads each draft and presses send.</p>
+      <ul class="stack" aria-label="Stack"><li>n8n (self-hosted)</li><li>Google Gemini</li><li>HubSpot free CRM</li><li>Gmail + Google Calendar</li><li>lead-verify</li><li>node:test unit tests</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>Replies to outbound campaigns pile up. Interested prospects wait hours for an answer, out-of-office and "not now" replies are never followed up, unsubscribe requests get missed, and the CRM is always behind.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>Classify.</strong> Gmail is polled every minute; own mail, bulk mail and already-processed messages are skipped. Gemini returns strict JSON (category, confidence, summary, referral, return date, proposed times). It is validated, retried once with the validator's complaints if wrong, then falls back to simple rules.</p><p><strong>Route.</strong> Interested: three free slots from Google Calendar in a reply draft, and the HubSpot deal moved to "Meeting requested". Questions and objections: a draft answer grounded in a knowledge base. Not now and out-of-office: a follow-up date. Referral: the new contact is created. Unsubscribe: do-not-contact. Bounce: email marked invalid. Unsure (confidence below 0.7): labelled for a person.</p><p><strong>Draft safety.</strong> The inbox workflow has no send step. A draft that states a price, percentage or count not found in the knowledge base is replaced by a plain template, and anything the knowledge base does not cover gets "I'll confirm".</p><p><strong>Also included.</strong> Lead prep that verifies a lead list and writes a website-based opener per company, rejecting any opener whose quote is not on the page; a daily digest of replies and hot leads; and an error workflow that alerts on failures.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Gemini classifier on 210 hand-written replies (live API, 9 categories)</caption><thead><tr><th scope='col'>Subset</th><th scope='col'>Replies</th><th scope='col'>Accuracy</th><th scope='col'>Macro-F1</th></tr></thead><tbody><tr class="hl"><td>All replies</td><td class="n">210</td><td class="n">97.6%</td><td class="n">97.5%</td></tr><tr><td>Without the ambiguous ones</td><td class="n">185</td><td class="n">99.5%</td><td class="n">99.4%</td></tr><tr><td>Ambiguous only</td><td class="n">25</td><td class="n">84.0%</td><td class="n">84.4%</td></tr><tr><td>Non-English only</td><td class="n">34</td><td class="n">100.0%</td><td class="n">100.0%</td></tr></tbody></table></div><dl class="results"><div><dt>97.6%</dt><dd>classification accuracy on 210 hand-written replies across nine categories, live on Gemini (macro-F1 97.5%).</dd></div><div><dt>39 / 40</dt><dd>replies fully handled end to end on real Gmail, HubSpot and Calendar, with every check passing.</dd></div><div><dt>$0.46</dt><dd>per 1,000 replies classified at Gemini's paid prices; $0 on the free tier.</dd></div><div><dt>0</dt><dd>emails sent to prospects automatically. Every draft waits for a person.</dd></div></dl><div class="prose"><ul><li>I wrote the 210 replies by hand before any model run, including 34 non-English replies and hard cases. It is a small set and will not transfer to your inbox without a re-run on your own mail. On the 25 genuinely ambiguous replies, accuracy is 84%.</li><li>The one end-to-end miss was a "wrong person, I handle facilities" reply labelled a referral instead of other. The same reply was right in an earlier run, so it is model variance on a borderline case.</li><li>End-to-end latency was measured on a burst of 40 replies queued at once (median about 5 minutes, mostly queueing behind free-tier rate limits), not on one reply in a quiet inbox. The draft-writing calls were not metered, so a full cost per reply including drafts is not claimed.</li><li>On Gemini's free tier Google may use content to improve its products; use the paid tier for confidential mail. Gmail and Gemini quotas were hit during testing and are now handled with retries and back-off.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/sales-arch.webp" width="1200" height="720" loading="lazy" alt="Architecture diagram: prospect replies, a leads CSV and company websites feed self-hosted n8n workflows that use Gemini, HubSpot, Gmail and Google Calendar; a person reviews and sends."></div><figcaption>How it fits together. The only path to a prospect is a person pressing send.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/sales-inbox-canvas.webp" width="1600" height="733" loading="lazy" alt="n8n canvas of the inbox agent workflow from the Gmail trigger through skip rules, HubSpot lookup, Gemini classification with retry, routing, draft writing and CRM writes."></div><figcaption>The inbox agent workflow in n8n.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/ai-sales-inbox-agent" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="ai-phone-receptionist.html"><small>Previous</small><strong>An AI phone receptionist that books real appointments</strong></a>
+      <a href="document-extraction-pipeline.html"><small>Next</small><strong>Receipts and GST invoices to checked spreadsheet rows</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Want every sales reply sorted and your CRM kept current?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

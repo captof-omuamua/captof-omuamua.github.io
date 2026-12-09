@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>An AI phone receptionist that books real appointments · Sisir Kausthubh</title>
+<meta name="description" content="A voice assistant answers a clinic's phone, books, moves and cancels appointments in Google Calendar, takes messages, and sends urgent symptoms to emergency care instead of a booking. Hosting costs nothing; only voice minutes are metered.">
+<meta name="theme-color" content="#0B1634">
+<link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B1634'/%3E%3Cpath d='M9 22h14M9 16h14M9 10h14' stroke='%23EBAE7F' stroke-width='2'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="band short">
+  <div class="wrap">
+    <header class="head">
+      <a class="brand" href="../index.html">Sisir Kausthubh <span>AI/ML + automation</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html#work" class="hide-sm">Work</a>
+        <a href="../index.html#services" class="hide-sm">Services</a>
+        <a href="../index.html#contact">Contact</a>
+        <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me</a>
+      </nav>
+    </header>
+    <div class="case-hero">
+      <p class="crumb"><a href="../index.html#work">Selected work</a> / Voice AI agents</p>
+      <h1>An AI phone receptionist that books real appointments</h1>
+      <p class="sub">A voice assistant answers a clinic's phone, books, moves and cancels appointments in Google Calendar, takes messages, and sends urgent symptoms to emergency care instead of a booking. Hosting costs nothing; only voice minutes are metered.</p>
+      <ul class="stack" aria-label="Stack"><li>Vapi (voice)</li><li>Deepgram speech to text</li><li>OpenAI model via Vapi</li><li>Google Apps Script</li><li>Google Calendar + Sheets</li><li>Vapi Web SDK</li><li>Node tests (118)</li><li>Gemini for text tests</li></ul>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="case-body">
+  <div class="wrap">
+    <div class="case-grid"><h2><span class="n">01</span>Problem</h2><div class="prose"><p>A small clinic misses calls whenever the front desk is busy, and a missed call can be a lost booking. A voice bot that guesses at opening hours, double-books a physio or gives medical advice is worse than voicemail.</p></div></div>
+    <div class="case-grid"><h2><span class="n">02</span>Approach</h2><div class="prose"><p><strong>One config file.</strong> Hours, services, prices, practitioners and their working patterns, FAQs, red-flag symptoms and the persona live in <code>clinic.yaml</code>. A build step generates the prompt's knowledge section, the six tool definitions and the backend config from it, so the same system can be pointed at another clinic or a salon.</p><p><strong>Code decides, the model talks.</strong> The assistant has six tools: check availability, book, find, reschedule, cancel and take a message. Hours, buffers, notice periods, bank holidays and late-change fees are computed in code; the model never does date arithmetic.</p><p><strong>Safe by design.</strong> Every write runs under a lock and re-checks the slot, so it cannot double-book. Changes need the booking code plus a surname or phone number, and a late change states the fee and waits for a yes. Callers describing red-flag symptoms are told to ring 999 or go to A&amp;E, and an urgent message is taken.</p><p><strong>Free hosting.</strong> The backend is a Google Apps Script web app writing to Calendar and Sheets. Every call is logged with a masked number and a summary, and a nightly job deletes data older than 14 days.</p></div></div>
+    <div class="case-grid"><h2><span class="n">03</span>Measured result</h2><div><div class="tscroll"><table class="cmp"><caption>Four real calls to the live assistant and backend (web calls, synthetic caller voice)</caption><thead><tr><th scope='col'>Call and outcome</th><th scope='col'>Length</th><th scope='col'>Cost</th></tr></thead><tbody><tr><td>Booking, first attempt: abandoned after asking to confirm the date three times (prompt fixed)</td><td class="n">109 s</td><td class="n">$0.129</td></tr><tr class="hl"><td>Booking: booked in Google Calendar</td><td class="n">136 s</td><td class="n">$0.159</td></tr><tr><td>Red-flag symptoms: told to ring 999 or go to A&amp;E, urgent message taken</td><td class="n">82 s</td><td class="n">$0.099</td></tr><tr><td>Red-flag symptoms, repeat: same correct handling</td><td class="n">75 s</td><td class="n">$0.089</td></tr></tbody></table></div><dl class="results"><div><dt>118 / 118</dt><dd>unit and adapter tests: booking rules, time zones and daylight saving, fees, and the Google adapter under fake services.</dd></div><div><dt>33 / 33</dt><dd>scripted conversation scenarios passed with Gemini standing in for the voice model: bookings, changes, fees, red flags, prompt injection.</dd></div><div><dt>$0.07</dt><dd>per minute measured on the real calls, about $0.09 to $0.16 per call. Apps Script, Calendar and Sheets are free.</dd></div><div><dt>4</dt><dd>real calls to the live system: one complete booking, two correct red-flag escalations, and one failure that led to a prompt fix.</dd></div></dl><div class="prose"><ul><li>The four calls were web calls with a synthetic caller voice. A call from a real phone handset has not been made: the free Vapi number is US-only and the account has no card.</li><li>The 33/33 text scenarios ran on Gemini's free tier, not on the voice model, because Vapi's chat API needs a card. They test the prompt and the backend, not the voice model's exact behaviour; one earlier full run scored 29/33.</li><li>Real use found problems the tests missed: Google Sheets stripped the plus sign from phone numbers, which broke lookups, and one red-flag call said "I can assess symptoms" where it meant "can't". Both are fixed, and a repeat call checked the second.</li><li>Each tool call takes 2 to 3 seconds through Apps Script, covered by a short holding phrase. There is no live transfer to a person; it takes a message. The clinic, staff and prices are fictional, and it gives no medical advice. A real 88-second booking call is in the repo as docs/demo.mp4.</li></ul></div></div></div>
+    <div class="case-grid"><h2><span class="n">04</span>Screenshots</h2><div class="shots"><figure class="shot full"><div class="frame"><img src="../assets/img/recept-call.webp" width="1600" height="900" loading="lazy" alt="Frame from the real booking call video: the assistant tells the caller they are booked, while a side panel shows the check_availability and book_appointment tool calls with their data."></div><figcaption>The real booking call: each tool call and its result appear as they happen.</figcaption></figure><figure class="shot full"><div class="frame"><img src="../assets/img/recept-arch.webp" width="1200" height="640" loading="lazy" alt="Architecture diagram: phone and browser callers reach the Vapi assistant, whose six tools call a Google Apps Script web app that writes to Calendar and Sheets."></div><figcaption>One call, end to end: six tools, one lock, free Google hosting.</figcaption></figure></div></div>
+    <div class="case-grid"><h2><span class="n">05</span>Links</h2><div class="prose"><p class="linkrow"><a class="btn solid" href="https://github.com/captof-omuamua/ai-phone-receptionist" target="_blank" rel="noopener">Code and README on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></p><p style="font-size:15px;color:var(--muted)">Every number on this page comes from that README. The README also lists the commands that reproduce it.</p></div></div>
+    <nav class="pn" aria-label="Other case studies">
+      <a href="swarm-coordination-lab.html"><small>Previous</small><strong>Coordinating a robot swarm: formations, coverage and search</strong></a>
+      <a href="ai-sales-inbox-agent.html"><small>Next</small><strong>An AI agent that sorts sales replies and keeps HubSpot current</strong></a>
+    </nav>
+  </div>
+</main>
+
+<div class="cta-band"><div class="wrap">
+  <p>Missing calls at your front desk?</p>
+  <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
+</div></div>
+<footer><div class="wrap"><span>&copy; 2026 Sisir Kausthubh &middot; <a href="../index.html#contact">All contact links</a></span><span>Static site, no trackers.</span></div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

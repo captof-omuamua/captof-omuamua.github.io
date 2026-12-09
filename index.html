@@ -34,7 +34,7 @@
       <div>
         <p class="kick">Freelance and open to full-time roles</p>
         <h1>I turn messy data and documents into systems you can check.</h1>
-        <p class="sub">I build scrapers, spreadsheet cleaners, invoice extraction, RAG assistants and AI agents. Each one ships with a measured result, not an adjective.</p>
+        <p class="sub">I build AI phone receptionists, AI agents and automations, RAG assistants, invoice extraction, scrapers and spreadsheet cleaners. Each one ships with a measured result, not an adjective.</p>
         <div class="cta">
           <a class="btn primary" data-link="upwork" href="https://www.upwork.com/freelancers/~01c7de034bef5d603e">Hire me on Upwork <span class="arr" aria-hidden="true">&rarr;</span></a>
           <a class="btn" href="#work">See the work</a>
@@ -76,14 +76,35 @@
   <div class="wrap">
     <p class="label"><span class="n">01</span> Selected work</p>
     <div class="sec-head">
-      <h2>Fourteen public projects. Each has code, a README and the numbers behind it.</h2>
+      <h2>Sixteen public projects. Each has code, a README and the numbers behind it.</h2>
       <p>I report results on held-out data, name the weak spots, and say when something did not work. Open any case study for the problem, approach, measurements and stack.</p>
     </div>
 
     <div class="work">
       <article class="proj">
         <div>
-          <span class="ix">01 &middot; Document extraction</span>
+          <span class="ix">01 &middot; Voice AI agents</span>
+          <h3><a href="case/ai-phone-receptionist.html">An AI phone receptionist that books real appointments</a></h3>
+          <p>Answers a clinic's phone, books, moves and cancels appointments in Google Calendar, takes messages, and sends callers with urgent symptoms to emergency care. Booking rules and fees are computed in code, never guessed by the model. Hosting is free; only voice minutes are paid.</p>
+          <ul class="chips"><li><b>4</b> real calls, one full booking</li><li><b>118 / 118</b> tests</li><li><b>$0.07</b> per minute measured</li></ul>
+          <a class="more" href="case/ai-phone-receptionist.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/ai-phone-receptionist" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/recept-call.webp" width="1600" height="900" loading="lazy" alt="Frame from the real booking call video: the assistant tells the caller they are booked, while a side panel shows its tool calls."></div><figcaption>The real booking call, with each tool call shown as it happens.</figcaption></figure>
+      </article>
+
+      <article class="proj">
+        <div>
+          <span class="ix">02 &middot; AI agents and automation</span>
+          <h3><a href="case/ai-sales-inbox-agent.html">An AI agent that sorts sales replies and keeps HubSpot current</a></h3>
+          <p>Every reply to your outbound email is classified by Gemini, logged in HubSpot and answered as a draft in the thread: meeting slots for interested prospects, follow-up dates for &ldquo;not now&rdquo;, do-not-contact for unsubscribes. Nothing is sent automatically.</p>
+          <ul class="chips"><li><b>97.6%</b> on 210 hand-written replies</li><li><b>39 / 40</b> live end to end</li><li><b>0</b> emails sent without a person</li></ul>
+          <a class="more" href="case/ai-sales-inbox-agent.html">Case study</a><a class="more quiet" href="https://github.com/captof-omuamua/ai-sales-inbox-agent" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <figure class="shot wide"><div class="frame"><img src="assets/img/sales-arch.webp" width="1200" height="720" loading="lazy" alt="Architecture diagram: prospect replies and leads feed self-hosted n8n workflows that use Gemini, HubSpot, Gmail and Google Calendar; a person reviews and sends."></div><figcaption>How it fits together. The only path to a prospect is a person pressing send.</figcaption></figure>
+      </article>
+      <article class="proj">
+        <div>
+          <span class="ix">03 &middot; Document extraction</span>
           <h3><a href="case/document-extraction-pipeline.html">Receipts and GST invoices to checked spreadsheet rows</a></h3>
           <p>A fine-tuned 4B vision model reads the page. Business rules check totals, tax and GSTIN. Only documents where everything is certain skip a person; the rest wait in a review page with the doubtful field highlighted.</p>
           <ul class="chips"><li><b>84.0</b> field F1 on CORD</li><li><b>76 / 76</b> planted errors stopped</li><li><b>2.3</b> pages/s on one laptop GPU</li></ul>
@@ -94,7 +115,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">02 &middot; Excel and CSV cleanup</span>
+          <span class="ix">04 &middot; Excel and CSV cleanup</span>
           <h3><a href="case/sheet-doctor.html">Sheet Doctor: messy workbook in, clean workbook and dashboard out</a></h3>
           <p>Fixes only what is unambiguous, flags the rest, and logs every change cell by cell. Output is a formatted workbook with native Excel charts, an issue log and a one-file HTML dashboard.</p>
           <ul class="chips"><li><b>5,281 / 5,283</b> planted issues found</li><li><b>4,558 / 4,558</b> auto-fixes correct</li><li><b>65</b> tests</li></ul>
@@ -105,7 +126,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">03 &middot; Scraping and data pipelines</span>
+          <span class="ix">05 &middot; Scraping and data pipelines</span>
           <h3><a href="case/scrape-kit.html">scrape-kit: scrapers that validate, resume and report changes</a></h3>
           <p>Config-driven spiders that crawl politely, validate every record, resume after a crash and report what changed between runs. Output as CSV, formatted Excel or JSON.</p>
           <ul class="chips"><li><b>1,000</b> books, 100% valid</li><li><b>23</b> offline tests</li><li><b>2</b> engines: httpx, Playwright</li></ul>
@@ -116,7 +137,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">04 &middot; Lead-list cleaning</span>
+          <span class="ix">06 &middot; Lead-list cleaning</span>
           <h3><a href="case/lead-verify.html">lead-verify: clean and verify a lead list before you send</a></h3>
           <p>Any column layout in, cleaned workbook and one-page report out. Every row is valid, risky or invalid with a reason, duplicates are merged and listed, and every edited cell is logged. It checks domains by DNS and never probes mailboxes.</p>
           <ul class="chips"><li><b>99.6%</b> duplicate-pair F1</li><li><b>70%</b> of typo domains auto-fixed, rest flagged</li><li><b>~6 s</b> per 5,000 rows</li></ul>
@@ -127,7 +148,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">05 &middot; Chatbots and RAG</span>
+          <span class="ix">07 &middot; Chatbots and RAG</span>
           <h3><a href="case/docs-rag-assistant.html">Chat with your documents, with every answer cited and checked</a></h3>
           <p>Page-cited answers over SEC filings. Code checks that each quote is on the cited page, and the system refuses when the answer is not there. Tested with a local model and three Claude models, then deployed on AWS with cost limits.</p>
           <ul class="chips"><li><b>64.7%</b> local &middot; <b>81.4&ndash;91.2%</b> Claude</li><li><b>98&ndash;99%</b> correct refusals</li><li><b>102</b> FinanceBench questions</li></ul>
@@ -138,7 +159,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">06 &middot; Chatbots and RAG</span>
+          <span class="ix">08 &middot; Chatbots and RAG</span>
           <h3><a href="case/site-concierge.html">site-concierge: a website assistant that answers from your pages or takes a lead</a></h3>
           <p>One script line adds a chat widget that cites the page behind each answer. When the site does not say, it refuses and offers a lead form. Admin page with unanswered questions and leads. Runs with no API key.</p>
           <ul class="chips"><li><b>86.7%</b> correct refusals, <b>20.0%</b> false refusals</li><li><b>168 ms</b> median answer</li><li><b>60</b> frozen test questions</li></ul>
@@ -149,7 +170,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">07 &middot; AI agents and automation</span>
+          <span class="ix">09 &middot; AI agents and automation</span>
           <h3><a href="case/catalog-automation-agent.html">An agent that tags products from photos and asks a human when unsure</a></h3>
           <p>Fetch, tag, auto-approve or ask a reviewer, write back. Writes are idempotent, so retries and crashes do not duplicate work. Connects to Shopify, n8n, Slack, Google Sheets and Claude over MCP.</p>
           <ul class="chips"><li><b>79.2%</b> auto-tagged at <b>94.6%</b></li><li><b>0</b> lost, <b>0</b> written twice</li><li><b>45</b> products/s</li></ul>
@@ -160,7 +181,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">08 &middot; Workflow automation</span>
+          <span class="ix">10 &middot; Workflow automation</span>
           <h3><a href="case/n8n-ai-workflows.html">n8n + AI workflows: lead qualification, invoice inbox, daily digest</a></h3>
           <p>Three importable n8n workflows. Leads are filtered, de-duplicated, scored by an LLM and pinged to Slack; emailed invoices become checked spreadsheet rows; feeds become a daily digest. Bad AI output falls back instead of dropping data, and a shared error workflow alerts on failures.</p>
           <ul class="chips"><li><b>53 / 53</b> end-to-end checks</li><li><b>3</b> workflows + error handler</li><li><b>1</b> Config node per swap to real services</li></ul>
@@ -171,7 +192,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">09 &middot; Computer vision</span>
+          <span class="ix">11 &middot; Computer vision</span>
           <h3><a href="case/visual-product-tagging.html">A 4B vision model that tags product attributes near GPT-4V level</a></h3>
           <p>Fine-tuned in 48 minutes on one laptop GPU. 85.3% on a hand-checked public benchmark against 86.8% for GPT-4V, with a confidence score so uncertain answers go to a person.</p>
           <ul class="chips"><li><b>85.3%</b> vs GPT-4V <b>86.8%</b></li><li><b>INR 0.67</b> per 1,000 products</li><li><b>48</b> min fine-tune</li></ul>
@@ -182,7 +203,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">10 &middot; Robotics prototype</span>
+          <span class="ix">12 &middot; Robotics prototype</span>
           <h3><a href="case/efficient-smolvla-voice-to-action.html">Faster robot policy, plus a voice-to-action pipeline</a></h3>
           <p>Three changes, nothing retrained, make each SmolVLA decision 7.7x faster with the same task success in the LIBERO simulator. A spoken command goes through Whisper and a small router to the robot, and refuses what it cannot do.</p>
           <ul class="chips"><li><b>7.7x</b> faster, <b>7.6x</b> less energy</li><li><b>82.0%</b> success, unchanged</li><li><b>400</b> episodes</li></ul>
@@ -193,7 +214,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">11 &middot; LLM evaluation</span>
+          <span class="ix">13 &middot; LLM evaluation</span>
           <h3><a href="case/llm-eval-studio.html">llm-eval-studio: measure prompts and models before you ship them</a></h3>
           <p>Runs a prompt x model grid over a dataset, scores every answer with exact checks or an LLM judge, keeps the full trace of each item and diffs two runs to show what regressed. Local GGUF models on the GPU, API models by key.</p>
           <ul class="chips"><li><b>2% &rarr; 88%</b> invoices fully right, prompt v1 &rarr; v2</li><li><b>98&ndash;99%</b> judge agreement</li><li><b>3</b> test layers in CI</li></ul>
@@ -204,7 +225,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">12 &middot; Robotics prototype</span>
+          <span class="ix">14 &middot; Robotics prototype</span>
           <h3><a href="case/pick-place-imitation.html">Teaching a robot arm to pick and place from 300 demonstrations</a></h3>
           <p>A Franka Panda in MuJoCo learns pick-and-place from scripted demonstrations. Behaviour cloning and a diffusion policy are tested on the same 100 seeded episodes, with sensor noise, unseen positions and clutter.</p>
           <ul class="chips"><li><b>100%</b> diffusion policy, nominal</li><li><b>95%</b> vs <b>68%</b> on unseen positions</li><li><b>18.6 ms</b> per action</li></ul>
@@ -215,7 +236,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">13 &middot; Robotics prototype</span>
+          <span class="ix">15 &middot; Robotics prototype</span>
           <h3><a href="case/quadruped-rl.html">A four-legged robot learns to walk on command, with PPO written from scratch</a></h3>
           <p>A Unitree Go1 learns to follow speed and turn commands with my own PPO trainer, on a laptop CPU. The results include the floors and pushes that still knock it over.</p>
           <ul class="chips"><li><b>0%</b> falls in 7 command scenarios</li><li><b>0.075 m/s</b> error at 1 m/s</li><li><b>7,671</b> sim steps/s on CPU</li></ul>
@@ -226,7 +247,7 @@
 
       <article class="proj">
         <div>
-          <span class="ix">14 &middot; Multi-robot systems</span>
+          <span class="ix">16 &middot; Multi-robot systems</span>
           <h3><a href="case/swarm-coordination-lab.html">Coordinating a robot swarm: formations, coverage and search</a></h3>
           <p>A from-scratch simulator for robot teams: formations with collision avoidance, spreading over an area, and cooperative search, benchmarked over fixed seeds with packet loss and robot failures.</p>
           <ul class="chips"><li><b>0.580 m</b> closest approach, 0.5 m limit</li><li><b>63%</b> lower coverage cost than random</li><li><b>30 / 30</b> searches done with half the team down</li></ul>
@@ -235,7 +256,6 @@
         <figure class="shot wide"><div class="frame"><img src="assets/img/swarm-coverage.webp" width="1344" height="672" loading="lazy" alt="Twelve robots spread over Voronoi cells around two hotspots, next to a chart of coverage cost falling below the static grid baseline."></div><figcaption>Coverage: Voronoi cells around two hotspots, and the cost falling below the grid baseline.</figcaption></figure>
       </article>
     </div>
-    <p class="soon"><b>Coming soon:</b> a voice receptionist for small businesses. Not public yet, so no numbers here.</p>
   </div>
 </section>
 
@@ -257,10 +277,10 @@
         <ul><li>OCR plus a vision or language model into structured rows</li><li>Arithmetic and format checks on the output</li><li>Review page for the documents that need a person</li></ul>
         <div class="ta"><span>Typical turnaround</span>1&ndash;2 weeks</div></div>
       <div class="svc"><span class="ix">S4</span><h3>AI chatbots and RAG on your docs</h3>
-        <ul><li>Answers that cite the page they came from</li><li>Refuses when the documents do not say</li><li>Accuracy measured on your own test questions</li><li>Website chat widget with a one-line embed and lead capture (<a href="case/site-concierge.html">site-concierge</a>)</li></ul>
+        <ul><li>Answers that cite the page they came from</li><li>Refuses when the documents do not say</li><li>Accuracy measured on your own test questions</li><li>Website chat widget with a one-line embed and lead capture (<a href="case/site-concierge.html">site-concierge</a>)</li><li>Phone receptionist that books into your calendar (<a href="case/ai-phone-receptionist.html">AI receptionist</a>)</li></ul>
         <div class="ta"><span>Typical turnaround</span>1&ndash;2 weeks</div></div>
       <div class="svc"><span class="ix">S5</span><h3>AI agents and automation</h3>
-        <ul><li>Agent that does the routine work and asks when unsure</li><li>Retries that never double-write</li><li>n8n, Slack, Google Sheets, Shopify or your own API</li></ul>
+        <ul><li>Agent that does the routine work and asks when unsure</li><li>Retries that never double-write</li><li>n8n, Slack, Google Sheets, Shopify or your own API</li><li>Sales replies sorted, CRM updated, drafts ready to send (<a href="case/ai-sales-inbox-agent.html">sales inbox agent</a>)</li></ul>
         <div class="ta"><span>Typical turnaround</span>1&ndash;3 weeks</div></div>
       <div class="svc"><span class="ix">S6</span><h3>Computer vision and robotics prototypes</h3>
         <ul><li>Fine-tune and evaluate a vision model on your images</li><li>Speed and cost measured on real hardware</li><li>Simulator demos and a written account of what failed</li></ul>
